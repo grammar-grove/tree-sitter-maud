@@ -1,0 +1,408 @@
+===========
+Empty block
+===========
+
+{ p {} }
+
+---
+
+(source_file
+	(element (tag_name) (block)))
+
+============
+Void element
+============
+{ br ; }
+
+---
+
+(source_file
+	(element (tag_name)))
+
+============
+Implicit div
+============
+
+{ #alert {} }
+
+---
+
+(source_file
+	(element (attribute (attribute_name)) (block)))
+
+===========
+Quotable id
+===========
+
+{ ."col-sm-2" {} }
+
+---
+
+(source_file
+	(element (attribute (string_literal (string_content))) (block)))
+
+====
+Text
+====
+
+{ "Oatmeal, are you crazy?" }
+
+---
+
+(source_file
+	(string_literal (string_content)))
+
+=====================
+Elements with content
+=====================
+
+{
+	h1 { "Poem" }
+ 	p {
+		strong { "Rock," }
+    	" you are a rock."
+ 	}
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(block
+			(string_literal
+				(string_content))))
+	(element
+		(tag_name)
+		(block
+			(element
+				(tag_name)
+				(block
+					(string_literal
+						(string_content))))
+		(string_literal
+			(string_content)))))
+
+==========
+Raw string
+==========
+
+{
+	pre {
+    	r#"
+            Rocks, these are my rocks.
+            Sediments make me sedimental.
+            Smooth and round,
+            Asleep in the ground.
+            Shades of brown
+            And gray.
+        "#
+    }
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(block
+			(string_literal (string_content)))))
+
+==============================
+Custom elements and attributes
+==============================
+
+{
+	article data-index="12345" {
+    	h1 { "My blog" }
+        tag-cloud { "pinkie pie pony cute" }
+    }
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(attribute
+			(attribute_name)
+			(attribute_value
+				(string_literal
+					(string_content))))
+		(block
+			(element
+				(tag_name)
+				(block
+					(string_literal
+						(string_content))))
+		(element
+			(tag_name)
+			(block
+				(string_literal
+					(string_content)))))))
+
+====================
+Non-empty attributes
+====================
+
+{
+    ul {
+        li {
+            a href="about:blank" { "Apple Bloom" }
+        }
+        li class="lower-middle" {
+            "Sweetie Belle"
+        }
+        li dir="rtl" {
+            "Scootaloo "
+            small { "(also a chicken)" }
+        }
+    }
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(block
+			(element
+				(tag_name)
+				(block
+					(element
+						(tag_name)
+						(attribute
+							(attribute_name)
+							(attribute_value
+								(string_literal
+									(string_content))))
+						(block
+							(string_literal
+								(string_content))))))
+			(element
+				(tag_name)
+				(attribute
+					(attribute_name)
+					(attribute_value
+						(string_literal
+							(string_content))))
+				(block
+					(string_literal
+						(string_content))))
+			(element
+				(tag_name)
+				(attribute
+					(attribute_name)
+					(attribute_value
+						(string_literal
+							(string_content))))
+				(block
+					(string_literal
+						(string_content))
+					(element
+						(tag_name)
+						(block
+							(string_literal
+								(string_content)))))))))
+
+==============
+Splices: (foo)
+==============
+
+{
+	p { "Hi, " (best_pony) "!" }
+	p {
+		"I have " (numbers.len()) "numbers, "
+		"and the first one is " (numbers[0])
+	}
+		
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(block
+			(string_literal
+				(string_content))
+			(splice
+				(rust_expression
+					(identifier)))
+			(string_literal
+				(string_content))))
+	(element
+		(tag_name)
+		(block
+			(string_literal
+				(string_content)
+			)
+			(splice
+				(rust_expression
+					(call_expression
+						(field_expression
+							(identifier)
+							(field_identifier))
+						(arguments))))
+			(string_literal
+				(string_content)
+			)
+			(string_literal
+				(string_content)
+			)
+			(splice
+				(rust_expression
+					(index_expression
+						(identifier)
+						(integer_literal)))
+			)
+		)
+	)
+)
+
+=======================
+Splices: arbitrary code
+=======================
+
+{
+	p {
+		({
+			let f: Foo = something_convertible_to_foo()?;
+			f.time().format("%H%Mh")
+		})
+	}
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(block
+			(splice
+				(rust_expression)
+			)
+		)
+	)
+)
+
+=====================
+Splices: in attribute
+=====================
+
+{
+	p title=(secret_message) {
+		"Nothing to see here, move along."
+	}
+}
+
+---
+
+(souce_file
+	(element
+		(tag_name)
+		(attribute
+			(attribute_name)
+			(attribute_value)
+		)
+	)
+)
+
+======================
+Splices: concatenation
+======================
+
+{
+	a href={ (GITHUB) "/lambda-fairy/maud"} {
+		"Fork me on Github"
+	}
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(attribute
+			(attribute_name)
+			(attribute_value
+				(block
+					(splice
+						(rust_expression)
+					)
+					(string_literal
+						(string_content)
+					)
+				)
+			)
+		)
+	)
+)
+
+===========================
+Splices: in classes and IDs
+===========================
+
+{
+	aside #(name) {
+		p.{ "color-" (severity) } { "This is the worst! Possible! Thing!" }
+	}
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(_)
+		(block
+			(element
+				(tag_name)
+				(_)
+				(block
+					(string_literal
+						(string_content)
+					)
+				)
+			)
+		)
+	)
+)
+
+==================
+Toggle: attributes
+==================
+
+{
+	p contenteditable[allow_editing] {
+		"Edit me, I "
+		em { "dare" }
+		" you."
+	}
+}
+
+---
+
+(source_file)
+
+===============
+Toggle: classes
+===============
+
+{
+	p.cute[cuteness > 50] { "Squee!" }
+}
+
+---
+
+(source_file
+	(element
+		(tag_name)
+		(_)
+		(block
+			(string_literal
+				(string_content)
+			)
+		)
+	)
+)

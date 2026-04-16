@@ -1,0 +1,103 @@
+/**
+ * @file Maud grammar for tree-sitter
+ * @author Julien Collet <dev@d4j.fr>
+ * @license MIT
+ */
+
+const rustGrammar = require('./rust.grammar.js')
+
+module.exports = grammar({
+  ...rustGrammar,
+
+  name: 'maud',
+
+  conflicts: $ => [...rustGrammar.conflicts($)],
+
+  rules: {
+    ...rustGrammar.rules,
+    
+    source_file: $ => seq('{', repeat($._markup), '}'),
+
+    _markup: $ => choice(
+      // $.block,
+      $._html_literal,
+      $.splice,
+      $.element,
+      // $._control_flow,
+      // ';',
+    ),
+
+    block: $ => seq(
+      '{',
+      repeat($._markup),
+      '}',
+    ),
+
+    splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
+
+    element: $ => seq(
+      choice($._tag_name, $.attribute),
+      repeat($.attribute),
+      choice(';', $.block),
+    ),
+
+    _tag_name: $ => prec(1, alias($.htmlName, $.tag_name)),
+
+    htmlName: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
+
+    attribute: $ => choice(
+      seq('.', $._quotable_attribute_name, optional($.toggler)),
+      seq('#', $._quotable_attribute_name),
+      seq(alias($.htmlName, $.attribute_name), choice(
+        seq('=', alias($._markup_no_element, $.attribute_value)),
+        seq('=', alias($.toggler, $.attribute_value)),
+        optional($.toggler),
+      )),
+    ),
+    
+    _quotable_attribute_name: $ => choice(alias($.htmlName, $.attribute_name), $.string_literal),
+    
+    toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
+  
+    _control_flow: $ => choice(
+      $._let_expr,
+      $._if_expr,
+      $._for_expr,
+      $._while_expr,
+      $._match_expr,
+    ),
+    _let_expr: $ => seq(alias('@let', $.keyword), 'TODO'),
+
+    _if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._cond, $.block, optional($._else_branch))),
+    _cond: $ => alias($._expression, $.rust_expression),
+    _else_branch: $ => seq (alias('@else', $.keyword), $._if_or_block),
+    _if_or_block: $ => choice($._if_expr, $.block),
+  
+    _for_expr: $ => seq(alias('@for', $.keyword), 'TODO'),
+    _while_expr: $ => seq(alias('@while', $.keyword), 'TODO'),
+    _match_expr: $ => seq(alias('@match', $.keyword), 'TODO'),
+
+    _html_literal: $ => $.string_literal,
+  
+    // NoElement tokens
+    _markup_no_element: $ => choice(
+      // $._block_no_element,
+      $._html_literal,
+      // $.splice,
+      // $.controlFlowNoElement,
+      // ';', // TODO check is useful
+    ),
+
+    _block_no_element: $ => seq(
+      '{',
+      // choice(
+        $.splice,
+        // $.controlFlowNoElement,
+        // ';',
+      // ),
+      '}',
+    ),
+
+    controlFlowNoElement: _ => "NOT IMPLEMENTED", // TODO check if useful
+  }
+})
