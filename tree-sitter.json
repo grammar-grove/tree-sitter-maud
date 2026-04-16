@@ -5,10 +5,7 @@
       "name": "maud",
       "camelcase": "Maud",
       "title": "Maud",
-      "scope": "source.maud",
-      "file-types": [
-        "maud"
-      ],
+      "scope": "source.embedded.maud.rs",
       "injection-regex": "^maud$",
       "class-name": "TreeSitterMaud"
     }
@@ -16,17 +13,15 @@
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "Maud grammar for tree-sitter",
+    "description": "Maud DSL grammar for tree-sitter",
     "authors": [
       {
         "name": "Julien Collet",
-        "email": "dev@d4j.fr",
-        "url": ""
+        "email": "dev@d4j.fr"
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-maud",
-      "funding": ""
+      "repository": "https://github.com/tree-sitter/tree-sitter-maud"
     }
   },
   "bindings": {
