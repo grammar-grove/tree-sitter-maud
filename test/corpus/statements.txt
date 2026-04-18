@@ -722,3 +722,55 @@ Control: @match
 
 ---
 
+(source_file
+	(maud_match_expr
+		(maud_keyword)
+		(identifier)
+		(maud_match_block
+			(maud_match_arm
+				(match_pattern
+					(scoped_identifier
+						(identifier)
+						(identifier)))
+				(maud_block
+					(maud_element
+						(maud_tag_name)
+							(maud_block
+								(string_literal
+									(string_content))))
+						(maud_element
+							(maud_tag_name)
+							(maud_block
+								(maud_element
+									(maud_tag_name)
+									(maud_block
+										(string_literal
+											(string_content))))
+								(maud_element
+									(maud_tag_name)
+									(maud_block
+										(string_literal
+											(string_content))))
+								(maud_element
+									(maud_tag_name)
+									(maud_block
+										(string_literal
+											(string_content))))))))
+			(maud_match_arm
+				(match_pattern
+					(scoped_identifier
+						(identifier)
+						(identifier)))
+				(maud_block
+					(maud_element
+						(maud_tag_name)
+						(maud_block
+							(string_literal
+								(string_content))))))
+			(maud_match_arm
+				(match_pattern)
+				(maud_element
+					(maud_tag_name)
+					(maud_block
+						(string_literal
+							(string_content))))))))

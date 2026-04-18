@@ -3022,6 +3022,10 @@
       "required": false,
       "types": [
         {
+          "type": "maud_block",
+          "named": true
+        },
+        {
           "type": "maud_element",
           "named": true
         },
@@ -3035,6 +3039,10 @@
         },
         {
           "type": "maud_let_expr",
+          "named": true
+        },
+        {
+          "type": "maud_match_expr",
           "named": true
         },
         {
@@ -3267,6 +3275,137 @@
         },
         {
           "type": "mutable_specifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_match_arm",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "match_pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "maud_block",
+            "named": true
+          },
+          {
+            "type": "maud_element",
+            "named": true
+          },
+          {
+            "type": "maud_for_expr",
+            "named": true
+          },
+          {
+            "type": "maud_if_expr",
+            "named": true
+          },
+          {
+            "type": "maud_let_expr",
+            "named": true
+          },
+          {
+            "type": "maud_match_expr",
+            "named": true
+          },
+          {
+            "type": "maud_splice",
+            "named": true
+          },
+          {
+            "type": "maud_while_expr",
+            "named": true
+          },
+          {
+            "type": "raw_string_literal",
+            "named": true
+          },
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_item",
+          "named": true
+        },
+        {
+          "type": "inner_attribute_item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_match_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "maud_match_arm",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_match_expr",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_match_block",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -4067,6 +4206,10 @@
       "required": false,
       "types": [
         {
+          "type": "maud_block",
+          "named": true
+        },
+        {
           "type": "maud_element",
           "named": true
         },
@@ -4080,6 +4223,10 @@
         },
         {
           "type": "maud_let_expr",
+          "named": true
+        },
+        {
+          "type": "maud_match_expr",
           "named": true
         },
         {

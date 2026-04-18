@@ -19,12 +19,12 @@ module.exports = grammar({
     source_file: $ => seq('{', repeat($._maud_markup), '}'),
 
     _maud_markup: $ => choice(
-      // $.maud_block,
+      $.maud_block,
       $._maud_html_literal,
       $.maud_splice,
       $.maud_element,
       $._maud_control_flow,
-      // ';',
+      ';',
     ),
 
     maud_block: $ => seq(
@@ -67,8 +67,9 @@ module.exports = grammar({
       $.maud_if_expr,
       $.maud_for_expr,
       $.maud_while_expr,
-      // $.maud_match_expr,
+      $.maud_match_expr,
     ),
+
     maud_let_expr: $ => seq(
       alias('@let', $.maud_keyword),
       optional($.mutable_specifier),
@@ -119,7 +120,31 @@ module.exports = grammar({
       field('body', $.maud_block),
     ),
     
-    maud_match_expr: $ => seq(alias('@match', $.maud_keyword), 'TODO'),
+    maud_match_expr: $ => seq(
+      alias('@match', $.maud_keyword),
+      field('value', $._expression),
+      field('body', $.maud_match_block),
+    ),
+    maud_match_block: $ => seq(
+      '{',
+      optional(seq(
+        repeat($.maud_match_arm),
+        alias($.maud_last_match_arm, $.maud_match_arm),
+      )),
+      '}',
+    ),
+    maud_match_arm: $ => prec.right(seq(
+      repeat(choice($.attribute_item, $.inner_attribute_item)),
+      field('pattern', $.match_pattern),
+      '=>',
+      seq(field('value', $._maud_markup), ','),
+    )),
+    maud_last_match_arm: $ => seq(
+      repeat(choice($.attribute_item, $.inner_attribute_item)),
+      field('pattern', $.match_pattern),
+      '=>',
+      field('value', $._maud_markup),
+    ),
 
     _maud_html_literal: $ => choice($.string_literal, $.raw_string_literal),
   

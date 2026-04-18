@@ -9634,6 +9634,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "maud_block"
+        },
+        {
+          "type": "SYMBOL",
           "name": "_maud_html_literal"
         },
         {
@@ -9647,6 +9651,10 @@
         {
           "type": "SYMBOL",
           "name": "_maud_control_flow"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
         }
       ]
     },
@@ -9915,6 +9923,10 @@
         {
           "type": "SYMBOL",
           "name": "maud_while_expr"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "maud_match_expr"
         }
       ]
     },
@@ -10219,8 +10231,157 @@
           "value": "maud_keyword"
         },
         {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "maud_match_block"
+          }
+        }
+      ]
+    },
+    "maud_match_block": {
+      "type": "SEQ",
+      "members": [
+        {
           "type": "STRING",
-          "value": "TODO"
+          "value": "{"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "maud_match_arm"
+                  }
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "maud_last_match_arm"
+                  },
+                  "named": true,
+                  "value": "maud_match_arm"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "maud_match_arm": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "attribute_item"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "inner_attribute_item"
+                }
+              ]
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "pattern",
+            "content": {
+              "type": "SYMBOL",
+              "name": "match_pattern"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "=>"
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "value",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_maud_markup"
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ","
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "maud_last_match_arm": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "attribute_item"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "inner_attribute_item"
+              }
+            ]
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "pattern",
+          "content": {
+            "type": "SYMBOL",
+            "name": "match_pattern"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "=>"
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_maud_markup"
+          }
         }
       ]
     },
