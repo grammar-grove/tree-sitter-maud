@@ -51,6 +51,32 @@ Quotable id
 				(string_content)))
 		(maud_block)))
 
+=====
+While
+=====
+
+{
+	ul {
+		@while true {
+			li {}
+		}
+	}
+}
+
+---
+
+(source_file
+	(maud_element
+		(maud_tag_name)
+		(maud_block
+			(maud_while_expr
+				(maud_keyword)
+				(boolean_literal)
+				(maud_block
+					(maud_element
+						(maud_tag_name)
+						(maud_block)))))))
+
 ====
 Text
 ====

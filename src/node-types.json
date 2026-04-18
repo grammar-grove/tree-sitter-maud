@@ -3034,6 +3034,10 @@
           "named": true
         },
         {
+          "type": "maud_while_expr",
+          "named": true
+        },
+        {
           "type": "raw_string_literal",
           "named": true
         },
@@ -3185,6 +3189,50 @@
       "types": [
         {
           "type": "rust_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_while_expr",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "let_chain",
+            "named": true
+          },
+          {
+            "type": "let_condition",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -3920,6 +3968,10 @@
         },
         {
           "type": "maud_splice",
+          "named": true
+        },
+        {
+          "type": "maud_while_expr",
           "named": true
         },
         {

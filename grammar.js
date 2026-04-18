@@ -66,7 +66,7 @@ module.exports = grammar({
       // $.maud_let_expr,
       $.maud_if_expr,
       // $.maud_for_expr,
-      // $.maud_while_expr,
+      $.maud_while_expr,
       // $.maud_match_expr,
     ),
     maud_let_expr: $ => seq(alias('@let', $.maud_keyword), 'TODO'),
@@ -88,7 +88,11 @@ module.exports = grammar({
     )),
     
     maud_for_expr: $ => seq(alias('@for', $.maud_keyword), 'TODO'),
-    maud_while_expr: $ => seq(alias('@while', $.maud_keyword), 'TODO'),
+    maud_while_expr: $ => seq(
+      alias('@while', $.maud_keyword),
+      field('condition', $._condition),
+      field('body', $.maud_block),
+    ),
     maud_match_expr: $ => seq(alias('@match', $.maud_keyword), 'TODO'),
 
     _maud_html_literal: $ => choice($.string_literal, $.raw_string_literal),

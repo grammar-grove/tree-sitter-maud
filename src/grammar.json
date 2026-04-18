@@ -9903,6 +9903,10 @@
         {
           "type": "SYMBOL",
           "name": "maud_if_expr"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "maud_while_expr"
         }
       ]
     },
@@ -10058,8 +10062,20 @@
           "value": "maud_keyword"
         },
         {
-          "type": "STRING",
-          "value": "TODO"
+          "type": "FIELD",
+          "name": "condition",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_condition"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "maud_block"
+          }
         }
       ]
     },
