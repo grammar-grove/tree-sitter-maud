@@ -613,6 +613,28 @@ Control: @for
 
 ---
 
+(source_file
+	(maud_element
+		(maud_tag_name)
+		(maud_block
+			(string_literal
+				(string_content))))
+	(maud_element
+		(maud_tag_name)
+		(maud_block
+			(maud_for_expr
+				(maud_keyword)
+				(identifier)
+				(reference_expression
+					(identifier))
+				(maud_block
+					(maud_element
+						(maud_tag_name)
+						(maud_block
+							(maud_splice
+								(rust_expression
+									(identifier))))))))))
+
 ===============
 Control: @match
 ===============

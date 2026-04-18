@@ -3026,6 +3026,10 @@
           "named": true
         },
         {
+          "type": "maud_for_expr",
+          "named": true
+        },
+        {
           "type": "maud_if_expr",
           "named": true
         },
@@ -3087,6 +3091,52 @@
           "type": "maud_if_clause",
           "named": true
         },
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_for_expr",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_block",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
         {
           "type": "maud_keyword",
           "named": true
@@ -3960,6 +4010,10 @@
       "types": [
         {
           "type": "maud_element",
+          "named": true
+        },
+        {
+          "type": "maud_for_expr",
           "named": true
         },
         {

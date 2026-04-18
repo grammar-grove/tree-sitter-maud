@@ -9906,6 +9906,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "maud_for_expr"
+        },
+        {
+          "type": "SYMBOL",
           "name": "maud_while_expr"
         }
       ]
@@ -10044,8 +10048,32 @@
           "value": "maud_keyword"
         },
         {
+          "type": "FIELD",
+          "name": "pattern",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_pattern"
+          }
+        },
+        {
           "type": "STRING",
-          "value": "TODO"
+          "value": "in"
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "maud_block"
+          }
         }
       ]
     },
