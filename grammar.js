@@ -63,13 +63,31 @@ module.exports = grammar({
     maud_toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
   
     _maud_control_flow: $ => choice(
-      // $.maud_let_expr,
+      $.maud_let_expr,
       $.maud_if_expr,
       $.maud_for_expr,
       $.maud_while_expr,
       // $.maud_match_expr,
     ),
-    maud_let_expr: $ => seq(alias('@let', $.maud_keyword), 'TODO'),
+    maud_let_expr: $ => seq(
+      alias('@let', $.maud_keyword),
+      optional($.mutable_specifier),
+      field('pattern', $._pattern),
+      optional(seq(
+        ':',
+        field('value', $._type),
+      )),
+      optional(seq(
+        '=',
+        field('value', $._expression),
+      )),
+      // TODO: check if the 'else' syntax is supported by Maud
+      optional(seq(
+        'else',
+        field('alternative', $.block),
+      )),
+      ';',
+    ),
 
     maud_if_expr: $ => prec.right(seq(
       alias('@if', $.maud_keyword),

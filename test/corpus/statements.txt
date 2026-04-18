@@ -635,6 +635,70 @@ Control: @for
 								(rust_expression
 									(identifier))))))))))
 
+=============
+Control: @let
+=============
+
+{
+	@for name in &names {
+		@let first_letter = name.chars().next().unwrap();
+		p {
+			"The first letter of "
+			b { (name) }
+			" is "
+			b { (first_letter) }
+			"."
+		}
+	}
+}
+
+---
+
+(source_file
+	(maud_for_expr
+		(maud_keyword)
+		(identifier)
+		(reference_expression
+			(identifier))
+		(maud_block
+			(maud_let_expr
+				(maud_keyword)
+				(identifier)
+				(call_expression
+					(field_expression
+						(call_expression
+							(field_expression
+								(call_expression
+									(field_expression
+										(identifier)
+										(field_identifier))
+									(arguments))
+								(field_identifier))
+							(arguments))
+						(field_identifier))
+					(arguments)))
+			(maud_element
+				(maud_tag_name)
+				(maud_block
+					(string_literal
+						(string_content))
+					(maud_element
+						(maud_tag_name)
+						(maud_block
+							(maud_splice
+								(rust_expression
+									(identifier)))))
+					(string_literal
+						(string_content))
+					(maud_element
+						(maud_tag_name)
+						(maud_block
+							(maud_splice
+								(rust_expression
+									(identifier)))))
+					(string_literal
+						(string_content)))))))
+
 ===============
 Control: @match
 ===============
