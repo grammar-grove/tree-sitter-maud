@@ -23,7 +23,7 @@ module.exports = grammar({
       $._html_literal,
       $.splice,
       $.element,
-      // $._control_flow,
+      $._control_flow,
       // ';',
     ),
 
@@ -60,19 +60,18 @@ module.exports = grammar({
     toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
   
     _control_flow: $ => choice(
-      $._let_expr,
-      $._if_expr,
-      $._for_expr,
-      $._while_expr,
-      $._match_expr,
+      // $._let_expr,
+      $.if_expr,
+      // $._for_expr,
+      // $._while_expr,
+      // $._match_expr,
     ),
     _let_expr: $ => seq(alias('@let', $.keyword), 'TODO'),
 
-    _if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._cond, $.block, optional($._else_branch))),
-    _cond: $ => alias($._expression, $.rust_expression),
-    _else_branch: $ => seq (alias('@else', $.keyword), $._if_or_block),
-    _if_or_block: $ => choice($._if_expr, $.block),
-  
+    if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._condition, $.block, optional($.else_clause))),
+    else_clause: $ => seq (alias('@else', $.keyword), choice($.if_clause, $.block)),
+    if_clause: $ => prec.right(seq(alias('if', $.keyword), $._condition, $.block, optional($.else_clause))),
+    
     _for_expr: $ => seq(alias('@for', $.keyword), 'TODO'),
     _while_expr: $ => seq(alias('@while', $.keyword), 'TODO'),
     _match_expr: $ => seq(alias('@match', $.keyword), 'TODO'),

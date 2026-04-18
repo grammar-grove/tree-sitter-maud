@@ -106,7 +106,7 @@ Raw string
 	(element
 		(tag_name)
 		(block
-			(string_literal (string_content)))))
+			(raw_string_literal (string_content)))))
 
 ==============================
 Custom elements and attributes
@@ -239,11 +239,9 @@ Splices: (foo)
 			)
 			(splice
 				(rust_expression
-					(call_expression
-						(field_expression
-							(identifier)
-							(field_identifier))
-						(arguments))))
+					(identifier)
+					(identifier)
+					(token_tree)))
 			(string_literal
 				(string_content)
 			)
@@ -252,13 +250,9 @@ Splices: (foo)
 			)
 			(splice
 				(rust_expression
-					(index_expression
-						(identifier)
-						(integer_literal)))
-			)
-		)
-	)
-)
+					(identifier)
+					(token_tree
+						(integer_literal)))))))
 
 =======================
 Splices: arbitrary code
@@ -280,11 +274,20 @@ Splices: arbitrary code
 		(tag_name)
 		(block
 			(splice
-				(rust_expression)
-			)
-		)
-	)
-)
+				(rust_expression
+					(token_tree
+						(identifier)
+						(identifier)
+						(identifier)
+						(identifier)
+						(token_tree)
+						(identifier)
+						(identifier)
+						(token_tree)
+						(identifier)
+						(token_tree
+							(string_literal
+								(string_content)))))))))
 
 =====================
 Splices: in attribute
@@ -298,15 +301,18 @@ Splices: in attribute
 
 ---
 
-(souce_file
+(source_file
 	(element
 		(tag_name)
 		(attribute
 			(attribute_name)
-			(attribute_value)
-		)
-	)
-)
+			(attribute_value
+				(splice
+					(rust_expression
+						(identifier)))))
+		(block
+			(string_literal
+				(string_content)))))
 
 ======================
 Splices: concatenation
@@ -383,7 +389,24 @@ Toggle: attributes
 
 ---
 
-(source_file)
+(source_file
+      (element
+        (tag_name)
+        (attribute
+          (attribute_name)
+          (toggler
+            (rust_expression
+              (identifier))))
+        (block
+          (string_literal
+            (string_content))
+          (element
+            (tag_name)
+            (block
+              (string_literal
+                (string_content))))
+          (string_literal
+            (string_content)))))
 
 ===============
 Toggle: classes
@@ -398,11 +421,146 @@ Toggle: classes
 (source_file
 	(element
 		(tag_name)
-		(_)
+        (attribute
+          (attribute_name)
+          (toggler
+            (rust_expression
+              (identifier)
+              (integer_literal))))
 		(block
 			(string_literal
-				(string_content)
-			)
-		)
-	)
-)
+				(string_content)))))
+
+======================
+Control: @if and @else
+======================
+
+{
+	@if user == Princess::Luna {
+    	h1 { "Super secret woona to-do list" }
+        ul {
+            li { "Nuke the Crystal Empire" }
+            li { "Kick a puppy" }
+            li { "Evil laugh" }
+        }
+    } @else if user == Princess::Celestia {
+        p { "Sister, please stop reading my diary. It's rude." }
+    } @else {
+        p { "Nothing to see here; move along." }
+    }
+}
+
+---
+
+(source_file
+	(if_expr
+		(keyword)
+    	(binary_expression
+      		(identifier)
+      		(scoped_identifier
+        		(identifier)
+        		(identifier)))
+    	(block
+      		(element
+        		(tag_name)
+        		(block
+          			(string_literal
+            			(string_content))))
+      		(element
+        		(tag_name)
+				(block
+          			(element
+            			(tag_name)
+            			(block
+              				(string_literal
+                				(string_content))))
+          			(element
+            			(tag_name)
+            			(block
+              				(string_literal
+                				(string_content))))
+          			(element
+            			(tag_name)
+            			(block
+              				(string_literal
+                				(string_content)))))))
+    	(else_clause
+      		(keyword)
+      		(if_clause
+        		(keyword)
+        		(binary_expression
+          			(identifier)
+          			(scoped_identifier
+            			(identifier)
+            			(identifier)))
+        		(block
+          			(element
+            			(tag_name)
+            			(block
+              				(string_literal
+                				(string_content)))))
+        		(else_clause
+          			(keyword)
+          			(block
+            			(element
+              				(tag_name)
+              				(block
+                				(string_literal
+                  					(string_content))))))))))
+
+================
+Control: @if let
+================
+
+{
+	p {
+        "Hello, "
+        @if let Some(name) = user {
+            (name)
+        } @else {
+            "stranger"
+        }
+        "!"
+    }
+}
+
+---
+
+=============
+Control: @for
+=============
+
+{
+    p { "My favorite ponies are:" }
+    ol {
+        @for name in &names {
+            li { (name) }
+        }
+    }
+}
+
+---
+
+===============
+Control: @match
+===============
+
+{
+    @match user {
+        Princess::Luna => {
+            h1 { "Super secret woona to-do list" }
+            ul {
+                li { "Nuke the Crystal Empire" }
+                li { "Kick a puppy" }
+                li { "Evil laugh" }
+            }
+        },
+        Princess::Celestia => {
+            p { "Sister, please stop reading my diary. It's rude." }
+        },
+        _ => p { "Nothing to see here; move along." }
+    }
+}
+
+---
+

@@ -7256,19 +7256,24 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "else"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "@else"
+          },
+          "named": true,
+          "value": "keyword"
         },
         {
           "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
-              "name": "block"
+              "name": "if_clause"
             },
             {
               "type": "SYMBOL",
-              "name": "if_expression"
+              "name": "block"
             }
           ]
         }
@@ -9668,6 +9673,10 @@
         {
           "type": "SYMBOL",
           "name": "element"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_control_flow"
         }
       ]
     },
@@ -9793,23 +9802,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "_let_expr"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_if_expr"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_for_expr"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_while_expr"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_match_expr"
+          "name": "if_expr"
         }
       ]
     },
@@ -9831,7 +9824,7 @@
         }
       ]
     },
-    "_if_expr": {
+    "if_expr": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -9848,7 +9841,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "_cond"
+            "name": "_condition"
           },
           {
             "type": "SYMBOL",
@@ -9859,7 +9852,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_else_branch"
+                "name": "else_clause"
               },
               {
                 "type": "BLANK"
@@ -9869,45 +9862,43 @@
         ]
       }
     },
-    "_cond": {
-      "type": "ALIAS",
+    "if_clause": {
+      "type": "PREC_RIGHT",
+      "value": 0,
       "content": {
-        "type": "SYMBOL",
-        "name": "_expression"
-      },
-      "named": true,
-      "value": "rust_expression"
-    },
-    "_else_branch": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@else"
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "if"
+            },
+            "named": true,
+            "value": "keyword"
           },
-          "named": true,
-          "value": "keyword"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_if_or_block"
-        }
-      ]
-    },
-    "_if_or_block": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_if_expr"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "block"
-        }
-      ]
+          {
+            "type": "SYMBOL",
+            "name": "_condition"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "block"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "else_clause"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "_for_expr": {
       "type": "SEQ",
