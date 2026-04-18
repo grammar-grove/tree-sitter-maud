@@ -19,7 +19,7 @@ module.exports = grammar({
     source_file: $ => seq('{', repeat($._markup), '}'),
 
     _markup: $ => choice(
-      // $.block,
+      // $.maud_block,
       $._html_literal,
       $.splice,
       $.element,
@@ -27,7 +27,7 @@ module.exports = grammar({
       // ';',
     ),
 
-    block: $ => seq(
+    maud_block: $ => seq(
       '{',
       repeat($._markup),
       '}',
@@ -36,16 +36,16 @@ module.exports = grammar({
     splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
 
     element: $ => seq(
-      choice($._tag_name, $.attribute),
-      repeat($.attribute),
-      choice(';', $.block),
+      choice($._tag_name, $.maud_attribute),
+      repeat($.maud_attribute),
+      choice(';', $.maud_block),
     ),
 
     _tag_name: $ => prec(1, alias($.htmlName, $.tag_name)),
 
     htmlName: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
 
-    attribute: $ => choice(
+    maud_attribute: $ => choice(
       seq('.', $._quotable_attribute_name, optional($.toggler)),
       seq('#', $._quotable_attribute_name),
       seq(alias($.htmlName, $.attribute_name), choice(
@@ -68,9 +68,9 @@ module.exports = grammar({
     ),
     _let_expr: $ => seq(alias('@let', $.keyword), 'TODO'),
 
-    if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._condition, $.block, optional($.else_clause))),
-    else_clause: $ => seq (alias('@else', $.keyword), choice($.if_clause, $.block)),
-    if_clause: $ => prec.right(seq(alias('if', $.keyword), $._condition, $.block, optional($.else_clause))),
+    if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._condition, $.maud_block, optional($.maud_else_clause))),
+    maud_else_clause: $ => seq (alias('@else', $.keyword), choice($.maud_if_clause, $.maud_block)),
+    maud_if_clause: $ => prec.right(seq(alias('if', $.keyword), $._condition, $.maud_block, optional($.maud_else_clause))),
     
     _for_expr: $ => seq(alias('@for', $.keyword), 'TODO'),
     _while_expr: $ => seq(alias('@while', $.keyword), 'TODO'),
@@ -82,7 +82,7 @@ module.exports = grammar({
     _markup_no_element: $ => choice(
       // $._block_no_element,
       $._html_literal,
-      // $.splice,
+      $.splice,
       // $.controlFlowNoElement,
       // ';', // TODO check is useful
     ),

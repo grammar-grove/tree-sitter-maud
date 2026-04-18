@@ -7,7 +7,9 @@ Empty block
 ---
 
 (source_file
-	(element (tag_name) (block)))
+	(element
+		(tag_name)
+		(maud_block)))
 
 ============
 Void element
@@ -17,7 +19,8 @@ Void element
 ---
 
 (source_file
-	(element (tag_name)))
+	(element
+		(tag_name)))
 
 ============
 Implicit div
@@ -28,7 +31,10 @@ Implicit div
 ---
 
 (source_file
-	(element (attribute (attribute_name)) (block)))
+	(element
+		(maud_attribute
+			(attribute_name))
+		(maud_block)))
 
 ===========
 Quotable id
@@ -39,7 +45,11 @@ Quotable id
 ---
 
 (source_file
-	(element (attribute (string_literal (string_content))) (block)))
+	(element
+		(maud_attribute
+			(string_literal
+				(string_content)))
+		(maud_block)))
 
 ====
 Text
@@ -50,7 +60,8 @@ Text
 ---
 
 (source_file
-	(string_literal (string_content)))
+	(string_literal
+		(string_content)))
 
 =====================
 Elements with content
@@ -69,15 +80,15 @@ Elements with content
 (source_file
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(string_literal
 				(string_content))))
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(element
 				(tag_name)
-				(block
+				(maud_block
 					(string_literal
 						(string_content))))
 		(string_literal
@@ -105,7 +116,7 @@ Raw string
 (source_file
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(raw_string_literal (string_content)))))
 
 ==============================
@@ -124,20 +135,20 @@ Custom elements and attributes
 (source_file
 	(element
 		(tag_name)
-		(attribute
+		(maud_attribute
 			(attribute_name)
 			(attribute_value
 				(string_literal
 					(string_content))))
-		(block
+		(maud_block
 			(element
 				(tag_name)
-				(block
+				(maud_block
 					(string_literal
 						(string_content))))
 		(element
 			(tag_name)
-			(block
+			(maud_block
 				(string_literal
 					(string_content)))))))
 
@@ -165,43 +176,43 @@ Non-empty attributes
 (source_file
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(element
 				(tag_name)
-				(block
+				(maud_block
 					(element
 						(tag_name)
-						(attribute
+						(maud_attribute
 							(attribute_name)
 							(attribute_value
 								(string_literal
 									(string_content))))
-						(block
+						(maud_block
 							(string_literal
 								(string_content))))))
 			(element
 				(tag_name)
-				(attribute
+				(maud_attribute
 					(attribute_name)
 					(attribute_value
 						(string_literal
 							(string_content))))
-				(block
+				(maud_block
 					(string_literal
 						(string_content))))
 			(element
 				(tag_name)
-				(attribute
+				(maud_attribute
 					(attribute_name)
 					(attribute_value
 						(string_literal
 							(string_content))))
-				(block
+				(maud_block
 					(string_literal
 						(string_content))
 					(element
 						(tag_name)
-						(block
+						(maud_block
 							(string_literal
 								(string_content)))))))))
 
@@ -223,7 +234,7 @@ Splices: (foo)
 (source_file
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(string_literal
 				(string_content))
 			(splice
@@ -233,15 +244,17 @@ Splices: (foo)
 				(string_content))))
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(string_literal
 				(string_content)
 			)
 			(splice
 				(rust_expression
-					(identifier)
-					(identifier)
-					(token_tree)))
+					(call_expression
+						(field_expression
+							(identifier)
+							(field_identifier))
+						(arguments))))
 			(string_literal
 				(string_content)
 			)
@@ -250,8 +263,8 @@ Splices: (foo)
 			)
 			(splice
 				(rust_expression
-					(identifier)
-					(token_tree
+					(index_expression
+						(identifier)
 						(integer_literal)))))))
 
 =======================
@@ -272,22 +285,28 @@ Splices: arbitrary code
 (source_file
 	(element
 		(tag_name)
-		(block
+		(maud_block
 			(splice
 				(rust_expression
-					(token_tree
-						(identifier)
-						(identifier)
-						(identifier)
-						(identifier)
-						(token_tree)
-						(identifier)
-						(identifier)
-						(token_tree)
-						(identifier)
-						(token_tree
-							(string_literal
-								(string_content)))))))))
+					(block
+						(let_declaration
+							(identifier)
+							(type_identifier)
+								(try_expression
+									(call_expression
+										(identifier)
+										(arguments))))
+						(call_expression
+							(field_expression
+								(call_expression
+									(field_expression
+										(identifier)
+										(field_identifier))
+									(arguments))
+								(field_identifier))
+							(arguments
+								(string_literal
+				(string_content))))))))))
 
 =====================
 Splices: in attribute
@@ -304,13 +323,13 @@ Splices: in attribute
 (source_file
 	(element
 		(tag_name)
-		(attribute
+		(maud_attribute
 			(attribute_name)
 			(attribute_value
 				(splice
 					(rust_expression
 						(identifier)))))
-		(block
+		(maud_block
 			(string_literal
 				(string_content)))))
 
@@ -329,10 +348,10 @@ Splices: concatenation
 (source_file
 	(element
 		(tag_name)
-		(attribute
+		(maud_attribute
 			(attribute_name)
 			(attribute_value
-				(block
+				(maud_block
 					(splice
 						(rust_expression)
 					)
@@ -361,11 +380,11 @@ Splices: in classes and IDs
 	(element
 		(tag_name)
 		(_)
-		(block
+		(maud_block
 			(element
 				(tag_name)
 				(_)
-				(block
+				(maud_block
 					(string_literal
 						(string_content)
 					)
@@ -392,17 +411,17 @@ Toggle: attributes
 (source_file
       (element
         (tag_name)
-        (attribute
+        (maud_attribute
           (attribute_name)
           (toggler
             (rust_expression
               (identifier))))
-        (block
+        (maud_block
           (string_literal
             (string_content))
           (element
             (tag_name)
-            (block
+            (maud_block
               (string_literal
                 (string_content))))
           (string_literal
@@ -421,13 +440,14 @@ Toggle: classes
 (source_file
 	(element
 		(tag_name)
-        (attribute
+        (maud_attribute
           (attribute_name)
           (toggler
             (rust_expression
-              (identifier)
-              (integer_literal))))
-		(block
+				(binary_expression
+					(identifier)
+					(integer_literal)))))
+		(maud_block
 			(string_literal
 				(string_content)))))
 
@@ -460,51 +480,51 @@ Control: @if and @else
       		(scoped_identifier
         		(identifier)
         		(identifier)))
-    	(block
+    	(maud_block
       		(element
         		(tag_name)
-        		(block
+        		(maud_block
           			(string_literal
             			(string_content))))
       		(element
         		(tag_name)
-				(block
+				(maud_block
           			(element
             			(tag_name)
-            			(block
+            			(maud_block
               				(string_literal
                 				(string_content))))
           			(element
             			(tag_name)
-            			(block
+            			(maud_block
               				(string_literal
                 				(string_content))))
           			(element
             			(tag_name)
-            			(block
+            			(maud_block
               				(string_literal
                 				(string_content)))))))
-    	(else_clause
+    	(maud_else_clause
       		(keyword)
-      		(if_clause
+      		(maud_if_clause
         		(keyword)
         		(binary_expression
           			(identifier)
           			(scoped_identifier
             			(identifier)
             			(identifier)))
-        		(block
+        		(maud_block
           			(element
             			(tag_name)
-            			(block
+            			(maud_block
               				(string_literal
                 				(string_content)))))
-        		(else_clause
+        		(maud_else_clause
           			(keyword)
-          			(block
+          			(maud_block
             			(element
               				(tag_name)
-              				(block
+              				(maud_block
                 				(string_literal
                   					(string_content))))))))))
 
@@ -526,6 +546,32 @@ Control: @if let
 
 ---
 
+
+(source_file
+	(element
+		(tag_name)
+		(maud_block
+			(string_literal
+				(string_content))
+      		(if_expr
+        		(keyword)
+        		(let_condition
+					(tuple_struct_pattern
+						(identifier)
+						(identifier))
+					(identifier))
+			    (maud_block
+					(splice
+			            (rust_expression
+			              (identifier))))
+		        (maud_else_clause
+		          (keyword)
+		          (maud_block
+		            (string_literal
+		              (string_content)))))
+			(string_literal
+		        (string_content)))))
+		
 =============
 Control: @for
 =============
