@@ -9955,8 +9955,17 @@
       ]
     },
     "_html_literal": {
-      "type": "SYMBOL",
-      "name": "string_literal"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "raw_string_literal"
+        }
+      ]
     },
     "_markup_no_element": {
       "type": "CHOICE",

@@ -76,7 +76,7 @@ module.exports = grammar({
     _while_expr: $ => seq(alias('@while', $.keyword), 'TODO'),
     _match_expr: $ => seq(alias('@match', $.keyword), 'TODO'),
 
-    _html_literal: $ => $.string_literal,
+    _html_literal: $ => choice($.string_literal, $.raw_string_literal),
   
     // NoElement tokens
     _markup_no_element: $ => choice(
