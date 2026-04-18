@@ -16,87 +16,102 @@ module.exports = grammar({
   rules: {
     ...rustGrammar.rules,
     
-    source_file: $ => seq('{', repeat($._markup), '}'),
+    source_file: $ => seq('{', repeat($._maud_markup), '}'),
 
-    _markup: $ => choice(
+    _maud_markup: $ => choice(
       // $.maud_block,
-      $._html_literal,
-      $.splice,
-      $.element,
-      $._control_flow,
+      $._maud_html_literal,
+      $.maud_splice,
+      $.maud_element,
+      $._maud_control_flow,
       // ';',
     ),
 
     maud_block: $ => seq(
       '{',
-      repeat($._markup),
+      repeat($._maud_markup),
       '}',
     ),
 
-    splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
+    maud_splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
 
-    element: $ => seq(
-      choice($._tag_name, $.maud_attribute),
+    maud_element: $ => seq(
+      choice($._maud_tag_name, $.maud_attribute),
       repeat($.maud_attribute),
       choice(';', $.maud_block),
     ),
 
-    _tag_name: $ => prec(1, alias($.htmlName, $.tag_name)),
+    _maud_tag_name: $ => prec(1, alias($.maud_html_name, $.maud_tag_name)),
 
-    htmlName: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
+    maud_html_name: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
 
     maud_attribute: $ => choice(
-      seq('.', $._quotable_attribute_name, optional($.toggler)),
-      seq('#', $._quotable_attribute_name),
-      seq(alias($.htmlName, $.attribute_name), choice(
-        seq('=', alias($._markup_no_element, $.attribute_value)),
-        seq('=', alias($.toggler, $.attribute_value)),
-        optional($.toggler),
+      seq('.', $._maud_quotable_attribute_name, optional($.maud_toggler)),
+      seq('#', $._maud_quotable_attribute_name),
+      seq(alias($.maud_html_name, $.maud_attribute_name), choice(
+        seq('=', alias($._maud_markup_no_element, $.maud_attribute_value)),
+        seq('=', alias($.maud_toggler, $.maud_attribute_value)),
+        optional($.maud_toggler),
       )),
     ),
     
-    _quotable_attribute_name: $ => choice(alias($.htmlName, $.attribute_name), $.string_literal),
-    
-    toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
-  
-    _control_flow: $ => choice(
-      // $._let_expr,
-      $.if_expr,
-      // $._for_expr,
-      // $._while_expr,
-      // $._match_expr,
+    _maud_quotable_attribute_name: $ => choice(
+      alias($.maud_html_name, $.maud_attribute_name),
+      $.string_literal,
     ),
-    _let_expr: $ => seq(alias('@let', $.keyword), 'TODO'),
-
-    if_expr: $ => prec.right(seq(alias('@if', $.keyword), $._condition, $.maud_block, optional($.maud_else_clause))),
-    maud_else_clause: $ => seq (alias('@else', $.keyword), choice($.maud_if_clause, $.maud_block)),
-    maud_if_clause: $ => prec.right(seq(alias('if', $.keyword), $._condition, $.maud_block, optional($.maud_else_clause))),
     
-    _for_expr: $ => seq(alias('@for', $.keyword), 'TODO'),
-    _while_expr: $ => seq(alias('@while', $.keyword), 'TODO'),
-    _match_expr: $ => seq(alias('@match', $.keyword), 'TODO'),
+    maud_toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
+  
+    _maud_control_flow: $ => choice(
+      // $.maud_let_expr,
+      $.maud_if_expr,
+      // $.maud_for_expr,
+      // $.maud_while_expr,
+      // $.maud_match_expr,
+    ),
+    maud_let_expr: $ => seq(alias('@let', $.maud_keyword), 'TODO'),
 
-    _html_literal: $ => choice($.string_literal, $.raw_string_literal),
+    maud_if_expr: $ => prec.right(seq(
+      alias('@if', $.maud_keyword),
+      $._condition,
+      $.maud_block,
+      optional($.maud_else_clause),
+    )),
+    maud_else_clause: $ => seq(
+      alias('@else', $.maud_keyword),
+      choice($.maud_if_clause, $.maud_block),
+    ),
+    maud_if_clause: $ => prec.right(seq(
+      alias('if', $.maud_keyword),
+      $._condition, $.maud_block,
+      optional($.maud_else_clause),
+    )),
+    
+    maud_for_expr: $ => seq(alias('@for', $.maud_keyword), 'TODO'),
+    maud_while_expr: $ => seq(alias('@while', $.maud_keyword), 'TODO'),
+    maud_match_expr: $ => seq(alias('@match', $.maud_keyword), 'TODO'),
+
+    _maud_html_literal: $ => choice($.string_literal, $.raw_string_literal),
   
     // NoElement tokens
-    _markup_no_element: $ => choice(
+    _maud_markup_no_element: $ => choice(
       // $._block_no_element,
-      $._html_literal,
-      $.splice,
+      $._maud_html_literal,
+      $.maud_splice,
       // $.controlFlowNoElement,
       // ';', // TODO check is useful
     ),
 
-    _block_no_element: $ => seq(
+    _maud_block_no_element: $ => seq(
       '{',
       // choice(
-        $.splice,
-        // $.controlFlowNoElement,
+        $.maud_splice,
+        // $.maud_control_flow_no_element,
         // ';',
       // ),
       '}',
     ),
 
-    controlFlowNoElement: _ => "NOT IMPLEMENTED", // TODO check if useful
+    maud_control_flow_no_element: _ => "NOT IMPLEMENTED", // TODO check if useful
   }
 })
