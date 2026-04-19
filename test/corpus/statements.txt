@@ -7,9 +7,9 @@ Empty block
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block)))
+  (maud_element
+    (maud_tag_name)
+    (maud_block)))
 
 ============
 Void element
@@ -19,8 +19,8 @@ Void element
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)))
+  (maud_element
+    (maud_tag_name)))
 
 ============
 Implicit div
@@ -31,10 +31,10 @@ Implicit div
 ---
 
 (source_file
-	(maud_element
-		(maud_attribute
-			(maud_attribute_name))
-		(maud_block)))
+  (maud_element
+    (maud_attribute
+      (maud_attribute_name))
+    (maud_block)))
 
 ===========
 Quotable id
@@ -45,37 +45,37 @@ Quotable id
 ---
 
 (source_file
-	(maud_element
-		(maud_attribute
-			(string_literal
-				(string_content)))
-		(maud_block)))
+  (maud_element
+    (maud_attribute
+      (string_literal
+        (string_content)))
+    (maud_block)))
 
 =====
 While
 =====
 
 {
-	ul {
-		@while true {
-			li {}
-		}
-	}
+  ul {
+    @while true {
+      li {}
+    }
+  }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(maud_while_expr
-				(maud_keyword)
-				(boolean_literal)
-				(maud_block
-					(maud_element
-						(maud_tag_name)
-						(maud_block)))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (maud_while_expr
+        (maud_keyword)
+        (boolean_literal)
+        (maud_block
+          (maud_element
+            (maud_tag_name)
+            (maud_block)))))))
 
 ====
 Text
@@ -86,47 +86,47 @@ Text
 ---
 
 (source_file
-	(string_literal
-		(string_content)))
+  (string_literal
+    (string_content)))
 
 =====================
 Elements with content
 =====================
 
 {
-	h1 { "Poem" }
- 	p {
-		strong { "Rock," }
-    	" you are a rock."
- 	}
+  h1 { "Poem" }
+   p {
+    strong { "Rock," }
+      " you are a rock."
+   }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(string_literal
-				(string_content))))
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(maud_element
-				(maud_tag_name)
-				(maud_block
-					(string_literal
-						(string_content))))
-		(string_literal
-			(string_content)))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (string_literal
+        (string_content))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (maud_element
+        (maud_tag_name)
+        (maud_block
+          (string_literal
+            (string_content))))
+    (string_literal
+      (string_content)))))
 
 ==========
 Raw string
 ==========
 
 {
-	pre {
-    	r#"
+  pre {
+      r#"
             Rocks, these are my rocks.
             Sediments make me sedimental.
             Smooth and round,
@@ -140,18 +140,18 @@ Raw string
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(raw_string_literal (string_content)))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (raw_string_literal (string_content)))))
 
 ==============================
 Custom elements and attributes
 ==============================
 
 {
-	article data-index="12345" {
-    	h1 { "My blog" }
+  article data-index="12345" {
+      h1 { "My blog" }
         tag-cloud { "pinkie pie pony cute" }
     }
 }
@@ -159,24 +159,24 @@ Custom elements and attributes
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_attribute
-			(maud_attribute_name)
-			(maud_attribute_value
-				(string_literal
-					(string_content))))
-		(maud_block
-			(maud_element
-				(maud_tag_name)
-				(maud_block
-					(string_literal
-						(string_content))))
-		(maud_element
-			(maud_tag_name)
-			(maud_block
-				(string_literal
-					(string_content)))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_attribute
+      (maud_attribute_name)
+      (maud_attribute_value
+        (string_literal
+          (string_content))))
+    (maud_block
+      (maud_element
+        (maud_tag_name)
+        (maud_block
+          (string_literal
+            (string_content))))
+    (maud_element
+      (maud_tag_name)
+      (maud_block
+        (string_literal
+          (string_content)))))))
 
 ====================
 Non-empty attributes
@@ -200,236 +200,236 @@ Non-empty attributes
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(maud_element
-				(maud_tag_name)
-				(maud_block
-					(maud_element
-						(maud_tag_name)
-						(maud_attribute
-							(maud_attribute_name)
-							(maud_attribute_value
-								(string_literal
-									(string_content))))
-						(maud_block
-							(string_literal
-								(string_content))))))
-			(maud_element
-				(maud_tag_name)
-				(maud_attribute
-					(maud_attribute_name)
-					(maud_attribute_value
-						(string_literal
-							(string_content))))
-				(maud_block
-					(string_literal
-						(string_content))))
-			(maud_element
-				(maud_tag_name)
-				(maud_attribute
-					(maud_attribute_name)
-					(maud_attribute_value
-						(string_literal
-							(string_content))))
-				(maud_block
-					(string_literal
-						(string_content))
-					(maud_element
-						(maud_tag_name)
-						(maud_block
-							(string_literal
-								(string_content)))))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (maud_element
+        (maud_tag_name)
+        (maud_block
+          (maud_element
+            (maud_tag_name)
+            (maud_attribute
+              (maud_attribute_name)
+              (maud_attribute_value
+                (string_literal
+                  (string_content))))
+            (maud_block
+              (string_literal
+                (string_content))))))
+      (maud_element
+        (maud_tag_name)
+        (maud_attribute
+          (maud_attribute_name)
+          (maud_attribute_value
+            (string_literal
+              (string_content))))
+        (maud_block
+          (string_literal
+            (string_content))))
+      (maud_element
+        (maud_tag_name)
+        (maud_attribute
+          (maud_attribute_name)
+          (maud_attribute_value
+            (string_literal
+              (string_content))))
+        (maud_block
+          (string_literal
+            (string_content))
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+              (string_literal
+                (string_content)))))))))
 
 ==============
 Splices: (foo)
 ==============
 
 {
-	p { "Hi, " (best_pony) "!" }
-	p {
-		"I have " (numbers.len()) "numbers, "
-		"and the first one is " (numbers[0])
-	}
-		
+  p { "Hi, " (best_pony) "!" }
+  p {
+    "I have " (numbers.len()) "numbers, "
+    "and the first one is " (numbers[0])
+  }
+    
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(string_literal
-				(string_content))
-			(maud_splice
-				(rust_expression
-					(identifier)))
-			(string_literal
-				(string_content))))
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(string_literal
-				(string_content)
-			)
-			(maud_splice
-				(rust_expression
-					(call_expression
-						(field_expression
-							(identifier)
-							(field_identifier))
-						(arguments))))
-			(string_literal
-				(string_content)
-			)
-			(string_literal
-				(string_content)
-			)
-			(maud_splice
-				(rust_expression
-					(index_expression
-						(identifier)
-						(integer_literal)))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (string_literal
+        (string_content))
+      (maud_splice
+        (rust_expression
+          (identifier)))
+      (string_literal
+        (string_content))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (string_literal
+        (string_content)
+      )
+      (maud_splice
+        (rust_expression
+          (call_expression
+            (field_expression
+              (identifier)
+              (field_identifier))
+            (arguments))))
+      (string_literal
+        (string_content)
+      )
+      (string_literal
+        (string_content)
+      )
+      (maud_splice
+        (rust_expression
+          (index_expression
+            (identifier)
+            (integer_literal)))))))
 
 =======================
 Splices: arbitrary code
 =======================
 
 {
-	p {
-		({
-			let f: Foo = something_convertible_to_foo()?;
-			f.time().format("%H%Mh")
-		})
-	}
+  p {
+    ({
+      let f: Foo = something_convertible_to_foo()?;
+      f.time().format("%H%Mh")
+    })
+  }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(maud_splice
-				(rust_expression
-					(block
-						(let_declaration
-							(identifier)
-							(type_identifier)
-								(try_expression
-									(call_expression
-										(identifier)
-										(arguments))))
-						(call_expression
-							(field_expression
-								(call_expression
-									(field_expression
-										(identifier)
-										(field_identifier))
-									(arguments))
-								(field_identifier))
-							(arguments
-								(string_literal
-				(string_content))))))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (maud_splice
+        (rust_expression
+          (block
+            (let_declaration
+              (identifier)
+              (type_identifier)
+                (try_expression
+                  (call_expression
+                    (identifier)
+                    (arguments))))
+            (call_expression
+              (field_expression
+                (call_expression
+                  (field_expression
+                    (identifier)
+                    (field_identifier))
+                  (arguments))
+                (field_identifier))
+              (arguments
+                (string_literal
+        (string_content))))))))))
 
 =====================
 Splices: in attribute
 =====================
 
 {
-	p title=(secret_message) {
-		"Nothing to see here, move along."
-	}
+  p title=(secret_message) {
+    "Nothing to see here, move along."
+  }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_attribute
-			(maud_attribute_name)
-			(maud_attribute_value
-				(maud_splice
-					(rust_expression
-						(identifier)))))
-		(maud_block
-			(string_literal
-				(string_content)))))
+  (maud_element
+    (maud_tag_name)
+    (maud_attribute
+      (maud_attribute_name)
+      (maud_attribute_value
+        (maud_splice
+          (rust_expression
+            (identifier)))))
+    (maud_block
+      (string_literal
+        (string_content)))))
 
 ======================
 Splices: concatenation
 ======================
 
 {
-	a href={ (GITHUB) "/lambda-fairy/maud"} {
-		"Fork me on Github"
-	}
+  a href={ (GITHUB) "/lambda-fairy/maud"} {
+    "Fork me on Github"
+  }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_attribute
-			(maud_attribute_name)
-			(maud_attribute_value
-				(maud_block
-		            (maud_splice
-						(rust_expression
-							(identifier)))
-					(string_literal
-						(string_content)))))
+  (maud_element
+    (maud_tag_name)
+    (maud_attribute
+      (maud_attribute_name)
+      (maud_attribute_value
         (maud_block
-			(string_literal
-	            (string_content)))))
+                (maud_splice
+            (rust_expression
+              (identifier)))
+          (string_literal
+            (string_content)))))
+        (maud_block
+      (string_literal
+              (string_content)))))
 
 ===========================
 Splices: in classes and IDs
 ===========================
 
 {
-	aside #(name) {
-		p.{ "color-" (severity) } { "This is the worst! Possible! Thing!" }
-	}
+  aside #(name) {
+    p.{ "color-" (severity) } { "This is the worst! Possible! Thing!" }
+  }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_attribute
-			(maud_splice
-				(rust_expression
-					(identifier))))		
-		(maud_block
-			(maud_element
-				(maud_tag_name)
-				(maud_attribute
-					(maud_block
-						(string_literal
-							(string_content))
-						(maud_splice
-							(rust_expression
-								(identifier)))))
-				(maud_block
-					(string_literal
-						(string_content)))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_attribute
+      (maud_splice
+        (rust_expression
+          (identifier))))    
+    (maud_block
+      (maud_element
+        (maud_tag_name)
+        (maud_attribute
+          (maud_block
+            (string_literal
+              (string_content))
+            (maud_splice
+              (rust_expression
+                (identifier)))))
+        (maud_block
+          (string_literal
+            (string_content)))))))
 
 ==================
 Toggle: attributes
 ==================
 
 {
-	p contenteditable[allow_editing] {
-		"Edit me, I "
-		em { "dare" }
-		" you."
-	}
+  p contenteditable[allow_editing] {
+    "Edit me, I "
+    em { "dare" }
+    " you."
+  }
 }
 
 ---
@@ -458,32 +458,32 @@ Toggle: classes
 ===============
 
 {
-	p.cute[cuteness > 50] { "Squee!" }
+  p.cute[cuteness > 50] { "Squee!" }
 }
 
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
+  (maud_element
+    (maud_tag_name)
         (maud_attribute
           (maud_attribute_name)
           (maud_toggler
             (rust_expression
-				(binary_expression
-					(identifier)
-					(integer_literal)))))
-		(maud_block
-			(string_literal
-				(string_content)))))
+        (binary_expression
+          (identifier)
+          (integer_literal)))))
+    (maud_block
+      (string_literal
+        (string_content)))))
 
 ======================
 Control: @if and @else
 ======================
 
 {
-	@if user == Princess::Luna {
-    	h1 { "Super secret woona to-do list" }
+  @if user == Princess::Luna {
+      h1 { "Super secret woona to-do list" }
         ul {
             li { "Nuke the Crystal Empire" }
             li { "Kick a puppy" }
@@ -499,67 +499,67 @@ Control: @if and @else
 ---
 
 (source_file
-	(maud_if_expr
-		(maud_keyword)
-    	(binary_expression
-      		(identifier)
-      		(scoped_identifier
-        		(identifier)
-        		(identifier)))
-    	(maud_block
-      		(maud_element
-        		(maud_tag_name)
-        		(maud_block
-          			(string_literal
-            			(string_content))))
-      		(maud_element
-        		(maud_tag_name)
-				(maud_block
-          			(maud_element
-            			(maud_tag_name)
-            			(maud_block
-              				(string_literal
-                				(string_content))))
-          			(maud_element
-            			(maud_tag_name)
-            			(maud_block
-              				(string_literal
-                				(string_content))))
-          			(maud_element
-            			(maud_tag_name)
-            			(maud_block
-              				(string_literal
-                				(string_content)))))))
-    	(maud_else_clause
-      		(maud_keyword)
-      		(maud_if_clause
-        		(maud_keyword)
-        		(binary_expression
-          			(identifier)
-          			(scoped_identifier
-            			(identifier)
-            			(identifier)))
-        		(maud_block
-          			(maud_element
-            			(maud_tag_name)
-            			(maud_block
-              				(string_literal
-                				(string_content)))))
-        		(maud_else_clause
-          			(maud_keyword)
-          			(maud_block
-            			(maud_element
-              				(maud_tag_name)
-              				(maud_block
-                				(string_literal
-                  					(string_content))))))))))
+  (maud_if_expr
+    (maud_keyword)
+      (binary_expression
+          (identifier)
+          (scoped_identifier
+            (identifier)
+            (identifier)))
+      (maud_block
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+                (string_literal
+                  (string_content))))
+          (maud_element
+            (maud_tag_name)
+        (maud_block
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                      (string_literal
+                        (string_content))))
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                      (string_literal
+                        (string_content))))
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                      (string_literal
+                        (string_content)))))))
+      (maud_else_clause
+          (maud_keyword)
+          (maud_if_clause
+            (maud_keyword)
+            (binary_expression
+                (identifier)
+                (scoped_identifier
+                  (identifier)
+                  (identifier)))
+            (maud_block
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                      (string_literal
+                        (string_content)))))
+            (maud_else_clause
+                (maud_keyword)
+                (maud_block
+                  (maud_element
+                      (maud_tag_name)
+                      (maud_block
+                        (string_literal
+                            (string_content))))))))))
 
 ================
 Control: @if let
 ================
 
 {
-	p {
+  p {
         "Hello, "
         @if let Some(name) = user {
             (name)
@@ -574,30 +574,30 @@ Control: @if let
 
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(string_literal
-				(string_content))
-      		(maud_if_expr
-        		(maud_keyword)
-        		(let_condition
-					(tuple_struct_pattern
-						(identifier)
-						(identifier))
-					(identifier))
-			    (maud_block
-					(maud_splice
-			            (rust_expression
-			              (identifier))))
-		        (maud_else_clause
-		          (maud_keyword)
-		          (maud_block
-		            (string_literal
-		              (string_content)))))
-			(string_literal
-		        (string_content)))))
-		
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (string_literal
+        (string_content))
+          (maud_if_expr
+            (maud_keyword)
+            (let_condition
+          (tuple_struct_pattern
+            (identifier)
+            (identifier))
+          (identifier))
+          (maud_block
+          (maud_splice
+                  (rust_expression
+                    (identifier))))
+            (maud_else_clause
+              (maud_keyword)
+              (maud_block
+                (string_literal
+                  (string_content)))))
+      (string_literal
+            (string_content)))))
+    
 =============
 Control: @for
 =============
@@ -614,90 +614,90 @@ Control: @for
 ---
 
 (source_file
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(string_literal
-				(string_content))))
-	(maud_element
-		(maud_tag_name)
-		(maud_block
-			(maud_for_expr
-				(maud_keyword)
-				(identifier)
-				(reference_expression
-					(identifier))
-				(maud_block
-					(maud_element
-						(maud_tag_name)
-						(maud_block
-							(maud_splice
-								(rust_expression
-									(identifier))))))))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (string_literal
+        (string_content))))
+  (maud_element
+    (maud_tag_name)
+    (maud_block
+      (maud_for_expr
+        (maud_keyword)
+        (identifier)
+        (reference_expression
+          (identifier))
+        (maud_block
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+              (maud_splice
+                (rust_expression
+                  (identifier))))))))))
 
 =============
 Control: @let
 =============
 
 {
-	@for name in &names {
-		@let first_letter = name.chars().next().unwrap();
-		p {
-			"The first letter of "
-			b { (name) }
-			" is "
-			b { (first_letter) }
-			"."
-		}
-	}
+  @for name in &names {
+    @let first_letter = name.chars().next().unwrap();
+    p {
+      "The first letter of "
+      b { (name) }
+      " is "
+      b { (first_letter) }
+      "."
+    }
+  }
 }
 
 ---
 
 (source_file
-	(maud_for_expr
-		(maud_keyword)
-		(identifier)
-		(reference_expression
-			(identifier))
-		(maud_block
-			(maud_let_expr
-				(maud_keyword)
-				(identifier)
-				(call_expression
-					(field_expression
-						(call_expression
-							(field_expression
-								(call_expression
-									(field_expression
-										(identifier)
-										(field_identifier))
-									(arguments))
-								(field_identifier))
-							(arguments))
-						(field_identifier))
-					(arguments)))
-			(maud_element
-				(maud_tag_name)
-				(maud_block
-					(string_literal
-						(string_content))
-					(maud_element
-						(maud_tag_name)
-						(maud_block
-							(maud_splice
-								(rust_expression
-									(identifier)))))
-					(string_literal
-						(string_content))
-					(maud_element
-						(maud_tag_name)
-						(maud_block
-							(maud_splice
-								(rust_expression
-									(identifier)))))
-					(string_literal
-						(string_content)))))))
+  (maud_for_expr
+    (maud_keyword)
+    (identifier)
+    (reference_expression
+      (identifier))
+    (maud_block
+      (maud_let_expr
+        (maud_keyword)
+        (identifier)
+        (call_expression
+          (field_expression
+            (call_expression
+              (field_expression
+                (call_expression
+                  (field_expression
+                    (identifier)
+                    (field_identifier))
+                  (arguments))
+                (field_identifier))
+              (arguments))
+            (field_identifier))
+          (arguments)))
+      (maud_element
+        (maud_tag_name)
+        (maud_block
+          (string_literal
+            (string_content))
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+              (maud_splice
+                (rust_expression
+                  (identifier)))))
+          (string_literal
+            (string_content))
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+              (maud_splice
+                (rust_expression
+                  (identifier)))))
+          (string_literal
+            (string_content)))))))
 
 ===============
 Control: @match
@@ -723,54 +723,54 @@ Control: @match
 ---
 
 (source_file
-	(maud_match_expr
-		(maud_keyword)
-		(identifier)
-		(maud_match_block
-			(maud_match_arm
-				(match_pattern
-					(scoped_identifier
-						(identifier)
-						(identifier)))
-				(maud_block
-					(maud_element
-						(maud_tag_name)
-							(maud_block
-								(string_literal
-									(string_content))))
-						(maud_element
-							(maud_tag_name)
-							(maud_block
-								(maud_element
-									(maud_tag_name)
-									(maud_block
-										(string_literal
-											(string_content))))
-								(maud_element
-									(maud_tag_name)
-									(maud_block
-										(string_literal
-											(string_content))))
-								(maud_element
-									(maud_tag_name)
-									(maud_block
-										(string_literal
-											(string_content))))))))
-			(maud_match_arm
-				(match_pattern
-					(scoped_identifier
-						(identifier)
-						(identifier)))
-				(maud_block
-					(maud_element
-						(maud_tag_name)
-						(maud_block
-							(string_literal
-								(string_content))))))
-			(maud_match_arm
-				(match_pattern)
-				(maud_element
-					(maud_tag_name)
-					(maud_block
-						(string_literal
-							(string_content))))))))
+  (maud_match_expr
+    (maud_keyword)
+    (identifier)
+    (maud_match_block
+      (maud_match_arm
+        (match_pattern
+          (scoped_identifier
+            (identifier)
+            (identifier)))
+        (maud_block
+          (maud_element
+            (maud_tag_name)
+              (maud_block
+                (string_literal
+                  (string_content))))
+            (maud_element
+              (maud_tag_name)
+              (maud_block
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                    (string_literal
+                      (string_content))))
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                    (string_literal
+                      (string_content))))
+                (maud_element
+                  (maud_tag_name)
+                  (maud_block
+                    (string_literal
+                      (string_content))))))))
+      (maud_match_arm
+        (match_pattern
+          (scoped_identifier
+            (identifier)
+            (identifier)))
+        (maud_block
+          (maud_element
+            (maud_tag_name)
+            (maud_block
+              (string_literal
+                (string_content))))))
+      (maud_match_arm
+        (match_pattern)
+        (maud_element
+          (maud_tag_name)
+          (maud_block
+            (string_literal
+              (string_content))))))))
