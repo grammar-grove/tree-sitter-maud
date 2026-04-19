@@ -9891,7 +9891,7 @@
             "name": "maud_html_name"
           },
           "named": true,
-          "value": "maud_attribute_name"
+          "value": "maud_attribute_value"
         },
         {
           "type": "SYMBOL",

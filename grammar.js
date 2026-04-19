@@ -58,7 +58,7 @@ module.exports = grammar({
     ),
     
     _maud_html_name_or_markup: $ => choice(
-      alias($.maud_html_name, $.maud_attribute_name),
+      alias($.maud_html_name, $.maud_attribute_value),
       $._maud_markup_no_element,
     ),
     

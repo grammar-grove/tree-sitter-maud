@@ -33,7 +33,7 @@ Implicit div
 (source_file
   (maud_element
     (maud_attribute
-      (maud_attribute_name))
+      (maud_attribute_value))
     (maud_block)))
 
 ===========
@@ -467,7 +467,7 @@ Toggle: classes
   (maud_element
     (maud_tag_name)
         (maud_attribute
-          (maud_attribute_name)
+          (maud_attribute_value)
           (maud_toggler
             (rust_expression
         (binary_expression
