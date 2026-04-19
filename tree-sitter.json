@@ -5,7 +5,10 @@
       "name": "maud",
       "camelcase": "Maud",
       "title": "Maud",
-      "scope": "source.embedded.maud.rs",
+      "scope": "source.maud",
+      "file-types": [
+        "maud"
+      ],
       "injection-regex": "^maud$",
       "class-name": "TreeSitterMaud"
     }
