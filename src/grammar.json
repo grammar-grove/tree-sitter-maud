@@ -9761,7 +9761,7 @@
     },
     "maud_html_name": {
       "type": "PATTERN",
-      "value": "[0-9a-zA-Z][0-9a-zA-Z:\\-]*"
+      "value": "[_\\p{XID_Start}][_\\p{XID_Continue}:\\-]*"
     },
     "maud_attribute": {
       "type": "CHOICE",

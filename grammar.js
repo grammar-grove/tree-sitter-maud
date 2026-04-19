@@ -43,7 +43,7 @@ module.exports = grammar({
 
     _maud_tag_name: $ => prec(1, alias($.maud_html_name, $.maud_tag_name)),
 
-    maud_html_name: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
+    maud_html_name: _ => /[_\p{XID_Start}][_\p{XID_Continue}:\-]*/,
 
     maud_attribute: $ => choice(
       seq('.', $._maud_html_name_or_markup, optional(field('toggler', $.maud_toggler))),
