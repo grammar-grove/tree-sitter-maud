@@ -36,9 +36,9 @@ module.exports = grammar({
     maud_splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
 
     maud_element: $ => seq(
-      choice($._maud_tag_name, $.maud_attribute),
+      choice(field('tag', $._maud_tag_name), $.maud_attribute),
       repeat($.maud_attribute),
-      choice(';', $.maud_block),
+      field('body', choice(';', $.maud_block)),
     ),
 
     _maud_tag_name: $ => prec(1, alias($.maud_html_name, $.maud_tag_name)),
@@ -46,18 +46,20 @@ module.exports = grammar({
     maud_html_name: _ => /[0-9a-zA-Z][0-9a-zA-Z:\-]*/,
 
     maud_attribute: $ => choice(
-      seq('.', $._maud_quotable_attribute_name, optional($.maud_toggler)),
-      seq('#', $._maud_quotable_attribute_name),
-      seq(alias($.maud_html_name, $.maud_attribute_name), choice(
-        seq('=', alias($._maud_markup_no_element, $.maud_attribute_value)),
-        seq('=', alias($.maud_toggler, $.maud_attribute_value)),
-        optional($.maud_toggler),
+      seq('.', $._maud_html_name_or_markup, optional(field('toggler', $.maud_toggler))),
+      seq('#', $._maud_html_name_or_markup),
+      seq(
+        alias($.maud_html_name, $.maud_attribute_name),
+        choice(
+          seq('=', alias($._maud_markup_no_element, $.maud_attribute_value)),
+          seq('=', alias($.maud_toggler, $.maud_attribute_value)),
+        optional(field('toggler', $.maud_toggler)),
       )),
     ),
     
-    _maud_quotable_attribute_name: $ => choice(
+    _maud_html_name_or_markup: $ => choice(
       alias($.maud_html_name, $.maud_attribute_name),
-      $.string_literal,
+      $._maud_markup_no_element,
     ),
     
     maud_toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
@@ -150,23 +152,19 @@ module.exports = grammar({
   
     // NoElement tokens
     _maud_markup_no_element: $ => choice(
-      // $._block_no_element,
+      alias($._maud_block_no_element, $.maud_block),
       $._maud_html_literal,
       $.maud_splice,
-      // $.controlFlowNoElement,
-      // ';', // TODO check is useful
+      $._maud_control_flow_no_element,
+      ';', // TODO check is useful
     ),
 
     _maud_block_no_element: $ => seq(
       '{',
-      // choice(
-        $.maud_splice,
-        // $.maud_control_flow_no_element,
-        // ';',
-      // ),
+      repeat($._maud_markup_no_element),
       '}',
     ),
 
-    maud_control_flow_no_element: _ => "NOT IMPLEMENTED", // TODO check if useful
+    _maud_control_flow_no_element: _ => "NOT IMPLEMENTED", // TODO check if useful
   }
 })

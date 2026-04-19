@@ -378,17 +378,14 @@ Splices: concatenation
 			(maud_attribute_name)
 			(maud_attribute_value
 				(maud_block
-					(maud_splice
-						(rust_expression)
-					)
+		            (maud_splice
+						(rust_expression
+							(identifier)))
 					(string_literal
-						(string_content)
-					)
-				)
-			)
-		)
-	)
-)
+						(string_content)))))
+        (maud_block
+			(string_literal
+	            (string_content)))))
 
 ===========================
 Splices: in classes and IDs
@@ -405,20 +402,23 @@ Splices: in classes and IDs
 (source_file
 	(maud_element
 		(maud_tag_name)
-		(_)
+		(maud_attribute
+			(maud_splice
+				(rust_expression
+					(identifier))))		
 		(maud_block
 			(maud_element
 				(maud_tag_name)
-				(_)
+				(maud_attribute
+					(maud_block
+						(string_literal
+							(string_content))
+						(maud_splice
+							(rust_expression
+								(identifier)))))
 				(maud_block
 					(string_literal
-						(string_content)
-					)
-				)
-			)
-		)
-	)
-)
+						(string_content)))))))
 
 ==================
 Toggle: attributes

@@ -2962,10 +2962,21 @@
   {
     "type": "maud_attribute",
     "named": true,
-    "fields": {},
+    "fields": {
+      "toggler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "maud_toggler",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "maud_attribute_name",
@@ -2976,7 +2987,15 @@
           "named": true
         },
         {
-          "type": "maud_toggler",
+          "type": "maud_block",
+          "named": true
+        },
+        {
+          "type": "maud_splice",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
           "named": true
         },
         {
@@ -2992,8 +3011,12 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
+        {
+          "type": "maud_block",
+          "named": true
+        },
         {
           "type": "maud_splice",
           "named": true
@@ -3067,21 +3090,38 @@
   {
     "type": "maud_element",
     "named": true,
-    "fields": {},
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "maud_block",
+            "named": true
+          }
+        ]
+      },
+      "tag": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "maud_tag_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "maud_attribute",
-          "named": true
-        },
-        {
-          "type": "maud_block",
-          "named": true
-        },
-        {
-          "type": "maud_tag_name",
           "named": true
         }
       ]
@@ -5773,6 +5813,10 @@
   },
   {
     "type": "@",
+    "named": false
+  },
+  {
+    "type": "NOT IMPLEMENTED",
     "named": false
   },
   {
