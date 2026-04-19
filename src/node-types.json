@@ -2963,6 +2963,16 @@
     "type": "maud_attribute",
     "named": true,
     "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "maud_attribute_name",
+            "named": true
+          }
+        ]
+      },
       "toggler": {
         "multiple": false,
         "required": false,
@@ -2975,31 +2985,11 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
-          "type": "maud_attribute_name",
-          "named": true
-        },
-        {
           "type": "maud_attribute_value",
-          "named": true
-        },
-        {
-          "type": "maud_block",
-          "named": true
-        },
-        {
-          "type": "maud_splice",
-          "named": true
-        },
-        {
-          "type": "raw_string_literal",
-          "named": true
-        },
-        {
-          "type": "string_literal",
           "named": true
         }
       ]
@@ -3018,15 +3008,15 @@
           "named": true
         },
         {
+          "type": "maud_identifier",
+          "named": true
+        },
+        {
           "type": "maud_splice",
           "named": true
         },
         {
           "type": "raw_string_literal",
-          "named": true
-        },
-        {
-          "type": "rust_expression",
           "named": true
         },
         {
@@ -5989,6 +5979,10 @@
   },
   {
     "type": "maud_attribute_name",
+    "named": true
+  },
+  {
+    "type": "maud_identifier",
     "named": true
   },
   {

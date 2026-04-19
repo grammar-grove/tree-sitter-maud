@@ -41,24 +41,38 @@ module.exports = grammar({
       field('body', choice(';', $.maud_block)),
     ),
 
-    _maud_tag_name: $ => prec(1, alias($.maud_html_name, $.maud_tag_name)),
+    _maud_tag_name: $ => prec(1, alias($.maud_identifier, $.maud_tag_name)),
 
-    maud_html_name: _ => /[_\p{XID_Start}][_\p{XID_Continue}:\-]*/,
+    maud_identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}:\-]*/,
 
     maud_attribute: $ => choice(
-      seq('.', $._maud_html_name_or_markup, optional(field('toggler', $.maud_toggler))),
-      seq('#', $._maud_html_name_or_markup),
+      // Implicit div with class name
       seq(
-        alias($.maud_html_name, $.maud_attribute_name),
-        choice(
-          seq('=', alias($._maud_markup_no_element, $.maud_attribute_value)),
-          seq('=', alias($.maud_toggler, $.maud_attribute_value)),
-        optional(field('toggler', $.maud_toggler)),
-      )),
+        '.',
+        alias($._maud_html_name_or_markup, $.maud_attribute_value),
+        optional(field('toggler', $.maud_toggler))),
+      // Implicit div with id
+      seq('#',
+        alias($._maud_html_name_or_markup, $.maud_attribute_value),
+      ),
+      // Regular attribute
+      seq(
+        field('name', alias($.maud_identifier, $.maud_attribute_name)),
+        optional(choice(
+          seq(
+            '=',
+            choice(
+              alias($._maud_markup_no_element, $.maud_attribute_value),
+              field('toggler', $.maud_toggler),
+            ),
+          ),
+          field('toggler', $.maud_toggler),
+        )),
+      ),
     ),
     
     _maud_html_name_or_markup: $ => choice(
-      alias($.maud_html_name, $.maud_attribute_value),
+      $.maud_identifier,
       $._maud_markup_no_element,
     ),
     
