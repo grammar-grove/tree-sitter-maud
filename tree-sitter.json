@@ -6,10 +6,10 @@
       "camelcase": "Maud",
       "title": "Maud",
       "scope": "source.maud",
-      "file-types": [
-        "maud"
-      ],
-      "injection-regex": "^maud$",
+      "file-types": [ "maud" ],
+      "highlights": [ "queries/highlights.scm" ],
+      "injections": [ "queries/injections.scm" ],
+      "injection-regex": "maud",
       "class-name": "TreeSitterMaud"
     }
   ],
