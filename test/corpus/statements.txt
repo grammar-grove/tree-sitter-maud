@@ -8,7 +8,8 @@ Empty block
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block)))
 
 ============
@@ -20,7 +21,8 @@ Void element
 
 (source_file
   (maud_element
-    (maud_tag_name)))
+    (maud_tag_name
+      (identifier))))
 
 ============
 Implicit div
@@ -34,7 +36,7 @@ Implicit div
   (maud_element
     (maud_attribute
       (maud_attribute_value
-        (maud_identifier)))
+        (identifier)))
     (maud_block)))
 
 ===========
@@ -69,14 +71,16 @@ While
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (maud_while_expr
         (maud_keyword)
         (boolean_literal)
         (maud_block
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block)))))))
 
 ====
@@ -107,15 +111,18 @@ Elements with content
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (string_literal
         (string_content))))
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_block
           (string_literal
             (string_content))))
@@ -143,7 +150,8 @@ Raw string
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (raw_string_literal (string_content)))))
 
@@ -162,20 +170,26 @@ Custom elements and attributes
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier)
+        (identifier))
       (maud_attribute_value
         (string_literal
           (string_content))))
     (maud_block
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_block
           (string_literal
             (string_content))))
     (maud_element
-      (maud_tag_name)
+      (maud_tag_name
+        (identifier)
+        (identifier))
       (maud_block
         (string_literal
           (string_content)))))))
@@ -203,15 +217,19 @@ Non-empty attributes
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_block
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_attribute
-              (maud_attribute_name)
+              (maud_attribute_name
+                (identifier))
               (maud_attribute_value
                 (string_literal
                   (string_content))))
@@ -219,9 +237,11 @@ Non-empty attributes
               (string_literal
                 (string_content))))))
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_attribute
-          (maud_attribute_name)
+          (maud_attribute_name
+            (identifier))
           (maud_attribute_value
             (string_literal
               (string_content))))
@@ -229,9 +249,11 @@ Non-empty attributes
           (string_literal
             (string_content))))
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_attribute
-          (maud_attribute_name)
+          (maud_attribute_name
+            (identifier))
           (maud_attribute_value
             (string_literal
               (string_content))))
@@ -239,7 +261,8 @@ Non-empty attributes
           (string_literal
             (string_content))
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block
               (string_literal
                 (string_content)))))))))
@@ -261,7 +284,8 @@ Splices: (foo)
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (string_literal
         (string_content))
@@ -271,7 +295,8 @@ Splices: (foo)
       (string_literal
         (string_content))))
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (string_literal
         (string_content))
@@ -309,7 +334,8 @@ Splices: arbitrary code
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (maud_splice
         (rust_expression
@@ -347,9 +373,11 @@ Splices: in attribute
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_attribute_value
         (maud_splice
           (rust_expression
@@ -372,9 +400,11 @@ Splices: concatenation
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_attribute_value
         (maud_block
           (maud_splice
@@ -400,7 +430,8 @@ Splices: in classes and IDs
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
       (maud_attribute_value
         (maud_splice
@@ -408,7 +439,8 @@ Splices: in classes and IDs
             (identifier))))) 
     (maud_block
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_attribute
           (maud_attribute_value
             (maud_block
@@ -437,9 +469,11 @@ Toggle: attributes
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_toggler
         (rust_expression
           (identifier))))
@@ -447,7 +481,8 @@ Toggle: attributes
       (string_literal
         (string_content))
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_block
           (string_literal
             (string_content))))
@@ -466,10 +501,11 @@ Toggle: classes
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
       (maud_attribute
         (maud_attribute_value
-          (maud_identifier))
+          (identifier))
         (maud_toggler
           (rust_expression
       (binary_expression
@@ -497,9 +533,11 @@ Optional attributes with values
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_toggler
         (rust_expression
           (call_expression
@@ -518,9 +556,11 @@ Optional attributes with values
       (arguments
         (integer_literal))))
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_toggler
         (rust_expression
           (identifier)))))
@@ -534,9 +574,11 @@ Optional attributes with values
           (primitive_type))))
     (identifier))
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_attribute
-      (maud_attribute_name)
+      (maud_attribute_name
+        (identifier))
       (maud_toggler
         (rust_expression
           (identifier))))
@@ -575,25 +617,30 @@ Control: @if and @else
           (identifier)))
       (maud_block
         (maud_element
-          (maud_tag_name)
+          (maud_tag_name
+            (identifier))
           (maud_block
             (string_literal
               (string_content))))
         (maud_element
-          (maud_tag_name)
+          (maud_tag_name
+            (identifier))
           (maud_block
             (maud_element
-              (maud_tag_name)
+              (maud_tag_name
+                (identifier))
               (maud_block
                 (string_literal
                   (string_content))))
             (maud_element
-              (maud_tag_name)
+              (maud_tag_name
+                (identifier))
               (maud_block
                 (string_literal
                   (string_content))))
             (maud_element
-              (maud_tag_name)
+              (maud_tag_name
+                (identifier))
               (maud_block
                 (string_literal
                   (string_content)))))))
@@ -608,7 +655,8 @@ Control: @if and @else
               (identifier)))
           (maud_block
             (maud_element
-              (maud_tag_name)
+              (maud_tag_name
+                (identifier))
               (maud_block
                 (string_literal
                   (string_content)))))
@@ -616,7 +664,8 @@ Control: @if and @else
             (maud_keyword)
             (maud_block
               (maud_element
-                (maud_tag_name)
+                (maud_tag_name
+                  (identifier))
                 (maud_block
                   (string_literal
                     (string_content))))))))))
@@ -642,7 +691,8 @@ Control: @if let
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (string_literal
         (string_content))
@@ -682,12 +732,14 @@ Control: @for
 
 (source_file
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (string_literal
         (string_content))))
   (maud_element
-    (maud_tag_name)
+    (maud_tag_name
+      (identifier))
     (maud_block
       (maud_for_expr
         (maud_keyword)
@@ -696,7 +748,8 @@ Control: @for
           (identifier))
         (maud_block
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block
               (maud_splice
                 (rust_expression
@@ -745,12 +798,14 @@ Control: @let
             (field_identifier))
           (arguments)))
       (maud_element
-        (maud_tag_name)
+        (maud_tag_name
+          (identifier))
         (maud_block
           (string_literal
             (string_content))
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block
               (maud_splice
                 (rust_expression
@@ -758,7 +813,8 @@ Control: @let
           (string_literal
             (string_content))
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block
               (maud_splice
                 (rust_expression
@@ -801,25 +857,30 @@ Control: @match
             (identifier)))
         (maud_block
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
               (maud_block
                 (string_literal
                   (string_content))))
             (maud_element
-              (maud_tag_name)
+              (maud_tag_name
+                (identifier))
               (maud_block
                 (maud_element
-                  (maud_tag_name)
+                  (maud_tag_name
+                    (identifier))
                   (maud_block
                     (string_literal
                       (string_content))))
                 (maud_element
-                  (maud_tag_name)
+                  (maud_tag_name
+                    (identifier))
                   (maud_block
                     (string_literal
                       (string_content))))
                 (maud_element
-                  (maud_tag_name)
+                  (maud_tag_name
+                    (identifier))
                   (maud_block
                     (string_literal
                       (string_content))))))))
@@ -830,14 +891,16 @@ Control: @match
             (identifier)))
         (maud_block
           (maud_element
-            (maud_tag_name)
+            (maud_tag_name
+              (identifier))
             (maud_block
               (string_literal
                 (string_content))))))
       (maud_match_arm
         (match_pattern)
         (maud_element
-          (maud_tag_name)
+          (maud_tag_name
+            (identifier))
           (maud_block
             (string_literal
               (string_content))))))))

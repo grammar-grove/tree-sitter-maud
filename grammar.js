@@ -36,28 +36,47 @@ module.exports = grammar({
     maud_splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
 
     maud_element: $ => seq(
-      choice(field('tag', $._maud_tag_name), $.maud_attribute),
+      choice(
+        field('name', $.maud_tag_name),
+        alias($._implicit_div_class, $.maud_attribute),
+        alias($._implicit_div_id, $.maud_attribute),
+      ),
       repeat($.maud_attribute),
       field('body', choice(';', $.maud_block)),
     ),
 
-    _maud_tag_name: $ => prec(1, alias($.maud_identifier, $.maud_tag_name)),
+    _implicit_div_class: $ => seq(
+      '.',
+      alias($._maud_html_name_or_markup, $.maud_attribute_value),
+      optional(field('toggler', $.maud_toggler))
+    ),
 
-    maud_identifier: _ => /[_\p{XID_Start}][_\p{XID_Continue}:\-]*/,
+    _implicit_div_id: $ => seq('#',
+      alias($._maud_html_name_or_markup, $.maud_attribute_value),
+    ),    
+
+    maud_tag_name: $ => seq(
+      $.identifier,
+      repeat(seq(/[:\-]+/, $._maud_html_fragment)),
+    ),
+    
+    maud_attribute_name: $ => seq(
+      $._maud_html_fragment,
+      repeat(seq(/[:\-]+/, $._maud_html_fragment)),
+    ),
+
+    _maud_html_fragment: $ => choice(
+      $.identifier,
+      $.string_literal,
+      $.raw_string_literal,
+      $.integer_literal,
+    ),
 
     maud_attribute: $ => choice(
-      // Implicit div with class name
+      $._implicit_div_id,
+      $._implicit_div_class,
       seq(
-        '.',
-        alias($._maud_html_name_or_markup, $.maud_attribute_value),
-        optional(field('toggler', $.maud_toggler))),
-      // Implicit div with id
-      seq('#',
-        alias($._maud_html_name_or_markup, $.maud_attribute_value),
-      ),
-      // Regular attribute
-      seq(
-        field('name', alias($.maud_identifier, $.maud_attribute_name)),
+        field('name', $.maud_attribute_name),
         optional(choice(
           seq(
             '=',
@@ -72,8 +91,11 @@ module.exports = grammar({
     ),
     
     _maud_html_name_or_markup: $ => choice(
-      $.maud_identifier,
-      $._maud_markup_no_element,
+      alias($.maud_attribute_name, "HIDDEN"),
+      alias($._maud_block_no_element, $.maud_block),
+      $.maud_splice,
+      $._maud_control_flow_no_element,
+      ';',
     ),
     
     maud_toggler : $ => seq('[', alias($._expression, $.rust_expression),']'),
@@ -170,7 +192,7 @@ module.exports = grammar({
       $._maud_html_literal,
       $.maud_splice,
       $._maud_control_flow_no_element,
-      ';', // TODO check is useful
+      ';',
     ),
 
     _maud_block_no_element: $ => seq(

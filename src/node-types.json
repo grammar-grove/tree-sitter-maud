@@ -472,6 +472,33 @@
     ]
   },
   {
+    "type": "HIDDEN",
+    "named": false,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "abstract_type",
     "named": true,
     "fields": {
@@ -2996,6 +3023,33 @@
     }
   },
   {
+    "type": "maud_attribute_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "maud_attribute_value",
     "named": true,
     "fields": {},
@@ -3005,10 +3059,6 @@
       "types": [
         {
           "type": "maud_block",
-          "named": true
-        },
-        {
-          "type": "maud_identifier",
           "named": true
         },
         {
@@ -3095,7 +3145,7 @@
           }
         ]
       },
-      "tag": {
+      "name": {
         "multiple": false,
         "required": false,
         "types": [
@@ -3451,6 +3501,33 @@
       "types": [
         {
           "type": "rust_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_tag_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
+          "named": true
+        },
+        {
+          "type": "string_literal",
           "named": true
         }
       ]
@@ -5978,19 +6055,7 @@
     "named": false
   },
   {
-    "type": "maud_attribute_name",
-    "named": true
-  },
-  {
-    "type": "maud_identifier",
-    "named": true
-  },
-  {
     "type": "maud_keyword",
-    "named": true
-  },
-  {
-    "type": "maud_tag_name",
     "named": true
   },
   {

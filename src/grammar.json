@@ -9708,15 +9708,29 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "tag",
+              "name": "name",
               "content": {
                 "type": "SYMBOL",
-                "name": "_maud_tag_name"
+                "name": "maud_tag_name"
               }
             },
             {
-              "type": "SYMBOL",
-              "name": "maud_attribute"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_implicit_div_class"
+              },
+              "named": true,
+              "value": "maud_attribute"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_implicit_div_id"
+              },
+              "named": true,
+              "value": "maud_attribute"
             }
           ]
         },
@@ -9746,77 +9760,139 @@
         }
       ]
     },
-    "_maud_tag_name": {
-      "type": "PREC",
-      "value": 1,
-      "content": {
-        "type": "ALIAS",
-        "content": {
-          "type": "SYMBOL",
-          "name": "maud_identifier"
+    "_implicit_div_class": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "."
         },
-        "named": true,
-        "value": "maud_tag_name"
-      }
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_maud_html_name_or_markup"
+          },
+          "named": true,
+          "value": "maud_attribute_value"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "toggler",
+              "content": {
+                "type": "SYMBOL",
+                "name": "maud_toggler"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
-    "maud_identifier": {
-      "type": "PATTERN",
-      "value": "[_\\p{XID_Start}][_\\p{XID_Continue}:\\-]*"
+    "_implicit_div_id": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "#"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_maud_html_name_or_markup"
+          },
+          "named": true,
+          "value": "maud_attribute_value"
+        }
+      ]
+    },
+    "maud_tag_name": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[:\\-]+"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_maud_html_fragment"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maud_attribute_name": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_maud_html_fragment"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[:\\-]+"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_maud_html_fragment"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_maud_html_fragment": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "raw_string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "integer_literal"
+        }
+      ]
     },
     "maud_attribute": {
       "type": "CHOICE",
       "members": [
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "."
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_maud_html_name_or_markup"
-              },
-              "named": true,
-              "value": "maud_attribute_value"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "toggler",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "maud_toggler"
-                  }
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_implicit_div_id"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "#"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_maud_html_name_or_markup"
-              },
-              "named": true,
-              "value": "maud_attribute_value"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_implicit_div_class"
         },
         {
           "type": "SEQ",
@@ -9825,13 +9901,8 @@
               "type": "FIELD",
               "name": "name",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "maud_identifier"
-                },
-                "named": true,
-                "value": "maud_attribute_name"
+                "type": "SYMBOL",
+                "name": "maud_attribute_name"
               }
             },
             {
@@ -9894,12 +9965,34 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "maud_identifier"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "maud_attribute_name"
+          },
+          "named": false,
+          "value": "HIDDEN"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_maud_block_no_element"
+          },
+          "named": true,
+          "value": "maud_block"
         },
         {
           "type": "SYMBOL",
-          "name": "_maud_markup_no_element"
+          "name": "maud_splice"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_maud_control_flow_no_element"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
         }
       ]
     },
