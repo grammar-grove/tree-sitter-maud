@@ -3062,7 +3062,27 @@
           "named": true
         },
         {
+          "type": "maud_for_expr_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_if_expr_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_let_expr_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_match_expr_no_element",
+          "named": true
+        },
+        {
           "type": "maud_splice",
+          "named": true
+        },
+        {
+          "type": "maud_while_expr_no_element",
           "named": true
         },
         {
@@ -3097,7 +3117,15 @@
           "named": true
         },
         {
+          "type": "maud_for_expr_no_element",
+          "named": true
+        },
+        {
           "type": "maud_if_expr",
+          "named": true
+        },
+        {
+          "type": "maud_if_expr_no_element",
           "named": true
         },
         {
@@ -3105,7 +3133,23 @@
           "named": true
         },
         {
+          "type": "maud_let_expr_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_match_arm",
+          "named": true
+        },
+        {
+          "type": "maud_match_arm_no_element",
+          "named": true
+        },
+        {
           "type": "maud_match_expr",
+          "named": true
+        },
+        {
+          "type": "maud_match_expr_no_element",
           "named": true
         },
         {
@@ -3114,6 +3158,10 @@
         },
         {
           "type": "maud_while_expr",
+          "named": true
+        },
+        {
+          "type": "maud_while_expr_no_element",
           "named": true
         },
         {
@@ -3191,7 +3239,76 @@
     }
   },
   {
+    "type": "maud_else_clause_no_element",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_block",
+          "named": true
+        },
+        {
+          "type": "maud_if_clause_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "maud_for_expr",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_block",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_for_expr_no_element",
     "named": true,
     "fields": {
       "body": {
@@ -3272,6 +3389,41 @@
     }
   },
   {
+    "type": "maud_if_clause_no_element",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_expression",
+          "named": true
+        },
+        {
+          "type": "let_chain",
+          "named": true
+        },
+        {
+          "type": "let_condition",
+          "named": true
+        },
+        {
+          "type": "maud_block",
+          "named": true
+        },
+        {
+          "type": "maud_else_clause_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "maud_if_expr",
     "named": true,
     "fields": {},
@@ -3307,7 +3459,96 @@
     }
   },
   {
+    "type": "maud_if_expr_no_element",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "_expression",
+          "named": true
+        },
+        {
+          "type": "let_chain",
+          "named": true
+        },
+        {
+          "type": "let_condition",
+          "named": true
+        },
+        {
+          "type": "maud_block",
+          "named": true
+        },
+        {
+          "type": "maud_else_clause_no_element",
+          "named": true
+        },
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "maud_let_expr",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "_type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
+          "named": true
+        },
+        {
+          "type": "mutable_specifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_let_expr_no_element",
     "named": true,
     "fields": {
       "alternative": {
@@ -3395,7 +3636,15 @@
             "named": true
           },
           {
+            "type": "maud_for_expr_no_element",
+            "named": true
+          },
+          {
             "type": "maud_if_expr",
+            "named": true
+          },
+          {
+            "type": "maud_if_expr_no_element",
             "named": true
           },
           {
@@ -3403,7 +3652,15 @@
             "named": true
           },
           {
+            "type": "maud_let_expr_no_element",
+            "named": true
+          },
+          {
             "type": "maud_match_expr",
+            "named": true
+          },
+          {
+            "type": "maud_match_expr_no_element",
             "named": true
           },
           {
@@ -3412,6 +3669,86 @@
           },
           {
             "type": "maud_while_expr",
+            "named": true
+          },
+          {
+            "type": "maud_while_expr_no_element",
+            "named": true
+          },
+          {
+            "type": "raw_string_literal",
+            "named": true
+          },
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_item",
+          "named": true
+        },
+        {
+          "type": "inner_attribute_item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_match_arm_no_element",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "match_pattern",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "maud_block",
+            "named": true
+          },
+          {
+            "type": "maud_for_expr_no_element",
+            "named": true
+          },
+          {
+            "type": "maud_if_expr_no_element",
+            "named": true
+          },
+          {
+            "type": "maud_let_expr_no_element",
+            "named": true
+          },
+          {
+            "type": "maud_match_expr_no_element",
+            "named": true
+          },
+          {
+            "type": "maud_splice",
+            "named": true
+          },
+          {
+            "type": "maud_while_expr_no_element",
             "named": true
           },
           {
@@ -3465,6 +3802,42 @@
         "types": [
           {
             "type": "maud_match_block",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_match_expr_no_element",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_block",
             "named": true
           }
         ]
@@ -3550,6 +3923,50 @@
   },
   {
     "type": "maud_while_expr",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "maud_block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          },
+          {
+            "type": "let_chain",
+            "named": true
+          },
+          {
+            "type": "let_condition",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "maud_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "maud_while_expr_no_element",
     "named": true,
     "fields": {
       "body": {
@@ -5880,10 +6297,6 @@
   },
   {
     "type": "@",
-    "named": false
-  },
-  {
-    "type": "NOT IMPLEMENTED",
     "named": false
   },
   {

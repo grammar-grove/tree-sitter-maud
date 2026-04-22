@@ -92,7 +92,7 @@ module.exports = grammar({
     
     _maud_html_name_or_markup: $ => choice(
       alias($.maud_attribute_name, "HIDDEN"),
-      alias($._maud_block_no_element, $.maud_block),
+      alias($.maud_block_no_element, $.maud_block),
       $.maud_splice,
       $._maud_control_flow_no_element,
       ';',
@@ -188,19 +188,103 @@ module.exports = grammar({
   
     // NoElement tokens
     _maud_markup_no_element: $ => choice(
-      alias($._maud_block_no_element, $.maud_block),
+      alias($.maud_block_no_element, $.maud_block),
       $._maud_html_literal,
       $.maud_splice,
       $._maud_control_flow_no_element,
       ';',
     ),
 
-    _maud_block_no_element: $ => seq(
+    maud_block_no_element: $ => seq(
       '{',
       repeat($._maud_markup_no_element),
       '}',
     ),
 
     _maud_control_flow_no_element: _ => "NOT IMPLEMENTED", // TODO check if useful
+    _maud_control_flow_no_element: $ => choice(
+      $.maud_let_expr_no_element,
+      $.maud_if_expr_no_element,
+      $.maud_for_expr_no_element,
+      $.maud_while_expr_no_element,
+      $.maud_match_expr_no_element,
+    ),
+
+    maud_let_expr_no_element: $ => seq(
+      alias('@let', $.maud_keyword),
+      optional($.mutable_specifier),
+      field('pattern', $._pattern),
+      optional(seq(
+        ':',
+        field('value', $._type),
+      )),
+      optional(seq(
+        '=',
+        field('value', $._expression),
+      )),
+      // TODO: check if the 'else' syntax is supported by Maud
+      optional(seq(
+        'else',
+        field('alternative', $.block),
+      )),
+      ';',
+    ),
+
+    maud_if_expr_no_element: $ => prec.right(seq(
+      alias('@if', $.maud_keyword),
+      $._condition,
+      alias($.maud_block_no_element, $.maud_block),
+      optional($.maud_else_clause_no_element),
+    )),
+    maud_else_clause_no_element: $ => seq(
+      alias('@else', $.maud_keyword),
+      choice($.maud_if_clause_no_element, $.maud_block),
+    ),
+    maud_if_clause_no_element: $ => prec.right(seq(
+      alias('if', $.maud_keyword),
+      $._condition,
+      alias($.maud_block_no_element, $.maud_block),
+      optional($.maud_else_clause_no_element),
+    )),
+    
+    maud_for_expr_no_element: $ => seq(
+      alias('@for', $.maud_keyword),
+      field('pattern', $._pattern),
+      'in',
+      field('value', $._expression),
+      field('body', alias($.maud_block_no_element, $.maud_block)),
+    ),
+    
+    maud_while_expr_no_element: $ => seq(
+      alias('@while', $.maud_keyword),
+      field('condition', $._condition),
+      field('body', alias($.maud_block_no_element, $.maud_block)),
+    ),
+    
+    maud_match_expr_no_element: $ => seq(
+      alias('@match', $.maud_keyword),
+      field('value', $._expression),
+      field('body', alias($.maud_match_block_no_element, $.maud_block)),
+    ),
+    maud_match_block_no_element: $ => seq(
+      '{',
+      optional(seq(
+        repeat($.maud_match_arm_no_element),
+        alias($.maud_last_match_arm_no_element, $.maud_match_arm),
+      )),
+      '}',
+    ),
+    maud_match_arm_no_element: $ => prec.right(seq(
+      repeat(choice($.attribute_item, $.inner_attribute_item)),
+      field('pattern', $.match_pattern),
+      '=>',
+      seq(field('value', $._maud_markup_no_element), ','),
+    )),
+    maud_last_match_arm_no_element: $ => seq(
+      repeat(choice($.attribute_item, $.inner_attribute_item)),
+      field('pattern', $.match_pattern),
+      '=>',
+      field('value', $._maud_markup_no_element),
+    ),
   }
 })
