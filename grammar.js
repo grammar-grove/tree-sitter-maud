@@ -16,7 +16,11 @@ module.exports = grammar({
   rules: {
     ...rustGrammar.rules,
     
-    source_file: $ => seq('{', repeat($._maud_markup), '}'),
+    source_file: $ => choice(
+      seq('(', repeat($._maud_markup), ')'),
+      seq('[', repeat($._maud_markup), ']'),
+      seq('{', repeat($._maud_markup), '}'),
+    ),
 
     _maud_markup: $ => choice(
       $.maud_block,
