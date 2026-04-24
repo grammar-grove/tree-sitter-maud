@@ -3220,7 +3220,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -3229,10 +3229,6 @@
         },
         {
           "type": "maud_if_clause",
-          "named": true
-        },
-        {
-          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -3243,7 +3239,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -3252,10 +3248,6 @@
         },
         {
           "type": "maud_if_clause_no_element",
-          "named": true
-        },
-        {
-          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -3295,16 +3287,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3341,16 +3323,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3379,10 +3351,6 @@
         },
         {
           "type": "maud_else_clause",
-          "named": true
-        },
-        {
-          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -3415,10 +3383,6 @@
         {
           "type": "maud_else_clause_no_element",
           "named": true
-        },
-        {
-          "type": "maud_keyword",
-          "named": true
         }
       ]
     }
@@ -3450,10 +3414,6 @@
         {
           "type": "maud_else_clause",
           "named": true
-        },
-        {
-          "type": "maud_keyword",
-          "named": true
         }
       ]
     }
@@ -3484,10 +3444,6 @@
         },
         {
           "type": "maud_else_clause_no_element",
-          "named": true
-        },
-        {
-          "type": "maud_keyword",
           "named": true
         }
       ]
@@ -3533,13 +3489,9 @@
       }
     },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        },
         {
           "type": "mutable_specifier",
           "named": true
@@ -3587,13 +3539,9 @@
       }
     },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        },
         {
           "type": "mutable_specifier",
           "named": true
@@ -3816,16 +3764,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3852,16 +3790,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3953,16 +3881,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3997,16 +3915,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "maud_keyword",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -6300,6 +6208,30 @@
     "named": false
   },
   {
+    "type": "@else",
+    "named": false
+  },
+  {
+    "type": "@for",
+    "named": false
+  },
+  {
+    "type": "@if",
+    "named": false
+  },
+  {
+    "type": "@let",
+    "named": false
+  },
+  {
+    "type": "@match",
+    "named": false
+  },
+  {
+    "type": "@while",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
@@ -6466,10 +6398,6 @@
   {
     "type": "match",
     "named": false
-  },
-  {
-    "type": "maud_keyword",
-    "named": true
   },
   {
     "type": "meta",

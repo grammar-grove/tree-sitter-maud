@@ -113,7 +113,7 @@ module.exports = grammar({
     ),
 
     maud_let_expr: $ => seq(
-      alias('@let', $.maud_keyword),
+      '@let',
       optional($.mutable_specifier),
       field('pattern', $._pattern),
       optional(seq(
@@ -133,23 +133,23 @@ module.exports = grammar({
     ),
 
     maud_if_expr: $ => prec.right(seq(
-      alias('@if', $.maud_keyword),
+      '@if',
       $._condition,
       $.maud_block,
       optional($.maud_else_clause),
     )),
     maud_else_clause: $ => seq(
-      alias('@else', $.maud_keyword),
+      '@else',
       choice($.maud_if_clause, $.maud_block),
     ),
     maud_if_clause: $ => prec.right(seq(
-      alias('if', $.maud_keyword),
+      'if',
       $._condition, $.maud_block,
       optional($.maud_else_clause),
     )),
     
     maud_for_expr: $ => seq(
-      alias('@for', $.maud_keyword),
+      '@for',
       field('pattern', $._pattern),
       'in',
       field('value', $._expression),
@@ -157,13 +157,13 @@ module.exports = grammar({
     ),
     
     maud_while_expr: $ => seq(
-      alias('@while', $.maud_keyword),
+      '@while',
       field('condition', $._condition),
       field('body', $.maud_block),
     ),
     
     maud_match_expr: $ => seq(
-      alias('@match', $.maud_keyword),
+      '@match',
       field('value', $._expression),
       field('body', $.maud_match_block),
     ),
@@ -215,7 +215,7 @@ module.exports = grammar({
     ),
 
     maud_let_expr_no_element: $ => seq(
-      alias('@let', $.maud_keyword),
+      '@let',
       optional($.mutable_specifier),
       field('pattern', $._pattern),
       optional(seq(
@@ -235,24 +235,24 @@ module.exports = grammar({
     ),
 
     maud_if_expr_no_element: $ => prec.right(seq(
-      alias('@if', $.maud_keyword),
+      '@if',
       $._condition,
       alias($.maud_block_no_element, $.maud_block),
       optional($.maud_else_clause_no_element),
     )),
     maud_else_clause_no_element: $ => seq(
-      alias('@else', $.maud_keyword),
+      '@else',
       choice($.maud_if_clause_no_element, $.maud_block),
     ),
     maud_if_clause_no_element: $ => prec.right(seq(
-      alias('if', $.maud_keyword),
+      'if',
       $._condition,
       alias($.maud_block_no_element, $.maud_block),
       optional($.maud_else_clause_no_element),
     )),
     
     maud_for_expr_no_element: $ => seq(
-      alias('@for', $.maud_keyword),
+      '@for',
       field('pattern', $._pattern),
       'in',
       field('value', $._expression),
@@ -260,13 +260,13 @@ module.exports = grammar({
     ),
     
     maud_while_expr_no_element: $ => seq(
-      alias('@while', $.maud_keyword),
+      '@while',
       field('condition', $._condition),
       field('body', alias($.maud_block_no_element, $.maud_block)),
     ),
     
     maud_match_expr_no_element: $ => seq(
-      alias('@match', $.maud_keyword),
+      '@match',
       field('value', $._expression),
       field('body', alias($.maud_match_block_no_element, $.maud_block)),
     ),

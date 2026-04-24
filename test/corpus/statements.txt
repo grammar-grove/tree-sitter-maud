@@ -75,7 +75,6 @@ While
       (identifier))
     (maud_block
       (maud_while_expr
-        (maud_keyword)
         (boolean_literal)
         (maud_block
           (maud_element
@@ -549,7 +548,6 @@ Optional attributes with values
       (string_literal
         (string_content))))
   (maud_let_expr
-    (maud_keyword)
     (identifier)
     (call_expression
       (identifier)
@@ -565,7 +563,6 @@ Optional attributes with values
         (rust_expression
           (identifier)))))
   (maud_let_expr
-    (maud_keyword)
     (identifier)
     (generic_type
       (type_identifier)
@@ -609,7 +606,6 @@ Control: @if and @else
 
 (source_file
   (maud_if_expr
-    (maud_keyword)
       (binary_expression
         (identifier)
         (scoped_identifier
@@ -645,9 +641,7 @@ Control: @if and @else
                 (string_literal
                   (string_content)))))))
       (maud_else_clause
-        (maud_keyword)
         (maud_if_clause
-          (maud_keyword)
           (binary_expression
             (identifier)
             (scoped_identifier
@@ -661,7 +655,6 @@ Control: @if and @else
                 (string_literal
                   (string_content)))))
           (maud_else_clause
-            (maud_keyword)
             (maud_block
               (maud_element
                 (maud_tag_name
@@ -697,7 +690,6 @@ Control: @if let
       (string_literal
         (string_content))
           (maud_if_expr
-            (maud_keyword)
             (let_condition
           (tuple_struct_pattern
             (identifier)
@@ -708,7 +700,6 @@ Control: @if let
             (rust_expression
               (identifier))))
       (maud_else_clause
-        (maud_keyword)
         (maud_block
           (string_literal
             (string_content)))))
@@ -742,7 +733,6 @@ Control: @for
       (identifier))
     (maud_block
       (maud_for_expr
-        (maud_keyword)
         (identifier)
         (reference_expression
           (identifier))
@@ -776,13 +766,11 @@ Control: @let
 
 (source_file
   (maud_for_expr
-    (maud_keyword)
     (identifier)
     (reference_expression
       (identifier))
     (maud_block
       (maud_let_expr
-        (maud_keyword)
         (identifier)
         (call_expression
           (field_expression
@@ -847,7 +835,6 @@ Control: @match
 
 (source_file
   (maud_match_expr
-    (maud_keyword)
     (identifier)
     (maud_match_block
       (maud_match_arm

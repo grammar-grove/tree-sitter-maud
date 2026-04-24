@@ -10092,13 +10092,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@let"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@let"
         },
         {
           "type": "CHOICE",
@@ -10208,13 +10203,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "@if"
-            },
-            "named": true,
-            "value": "maud_keyword"
+            "type": "STRING",
+            "value": "@if"
           },
           {
             "type": "SYMBOL",
@@ -10243,13 +10233,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@else"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@else"
         },
         {
           "type": "CHOICE",
@@ -10273,13 +10258,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "if"
-            },
-            "named": true,
-            "value": "maud_keyword"
+            "type": "STRING",
+            "value": "if"
           },
           {
             "type": "SYMBOL",
@@ -10308,13 +10288,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@for"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@for"
         },
         {
           "type": "FIELD",
@@ -10350,13 +10325,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@while"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@while"
         },
         {
           "type": "FIELD",
@@ -10380,13 +10350,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@match"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@match"
         },
         {
           "type": "FIELD",
@@ -10635,13 +10600,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@let"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@let"
         },
         {
           "type": "CHOICE",
@@ -10751,13 +10711,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "@if"
-            },
-            "named": true,
-            "value": "maud_keyword"
+            "type": "STRING",
+            "value": "@if"
           },
           {
             "type": "SYMBOL",
@@ -10791,13 +10746,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@else"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@else"
         },
         {
           "type": "CHOICE",
@@ -10821,13 +10771,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "if"
-            },
-            "named": true,
-            "value": "maud_keyword"
+            "type": "STRING",
+            "value": "if"
           },
           {
             "type": "SYMBOL",
@@ -10861,13 +10806,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@for"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@for"
         },
         {
           "type": "FIELD",
@@ -10908,13 +10848,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@while"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@while"
         },
         {
           "type": "FIELD",
@@ -10943,13 +10878,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "@match"
-          },
-          "named": true,
-          "value": "maud_keyword"
+          "type": "STRING",
+          "value": "@match"
         },
         {
           "type": "FIELD",

@@ -1,5 +1,12 @@
 (maud_tag_name) @tag
 (maud_attribute_name) @attribute
 (maud_attribute_value) @string
-;(keyword) @maud_keyword
+"@let" @keyword
+"@if" @keyword
+"@for" @keyword
+"@match" @keyword
+"@while" @keyword
+"else" @keyword
+"if" @keyword
+"in" @keyword
 ;(comment) @comment
