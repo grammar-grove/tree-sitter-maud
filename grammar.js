@@ -11,8 +11,6 @@ module.exports = grammar({
 
   name: 'maud',
 
-  conflicts: $ => [...rustGrammar.conflicts($)],
-
   rules: {
     ...rustGrammar.rules,
     
