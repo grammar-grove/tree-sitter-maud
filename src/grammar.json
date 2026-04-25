@@ -9679,11 +9679,11 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "maud_block"
+          "name": "_maud_html_literal"
         },
         {
           "type": "SYMBOL",
-          "name": "_maud_html_literal"
+          "name": "maud_block"
         },
         {
           "type": "SYMBOL",
@@ -9700,6 +9700,19 @@
         {
           "type": "STRING",
           "value": ";"
+        }
+      ]
+    },
+    "_maud_html_literal": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "raw_string_literal"
         }
       ]
     },
@@ -9865,24 +9878,36 @@
           "name": "identifier"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "[:\\-]+"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_maud_html_fragment"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_maud_fragment_separator"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_maud_html_fragment"
+                  }
+                ]
               }
-            ]
-          }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
     "maud_attribute_name": {
+      "type": "SYMBOL",
+      "name": "_maud_html_name"
+    },
+    "_maud_html_name": {
       "type": "SEQ",
       "members": [
         {
@@ -9895,8 +9920,8 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "[:\\-]+"
+                "type": "SYMBOL",
+                "name": "_maud_fragment_separator"
               },
               {
                 "type": "SYMBOL",
@@ -9906,6 +9931,10 @@
           }
         }
       ]
+    },
+    "_maud_fragment_separator": {
+      "type": "PATTERN",
+      "value": "[:\\-]+"
     },
     "_maud_html_fragment": {
       "type": "CHOICE",
@@ -9967,13 +9996,17 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "ALIAS",
+                              "type": "FIELD",
+                              "name": "value",
                               "content": {
-                                "type": "SYMBOL",
-                                "name": "_maud_markup_no_element"
-                              },
-                              "named": true,
-                              "value": "maud_attribute_value"
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "_maud_markup_no_element"
+                                },
+                                "named": true,
+                                "value": "maud_attribute_value"
+                              }
                             },
                             {
                               "type": "FIELD",
@@ -10010,13 +10043,8 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "maud_attribute_name"
-          },
-          "named": false,
-          "value": "HIDDEN"
+          "type": "SYMBOL",
+          "name": "_maud_html_name"
         },
         {
           "type": "ALIAS",
@@ -10505,19 +10533,6 @@
             "type": "SYMBOL",
             "name": "_maud_markup"
           }
-        }
-      ]
-    },
-    "_maud_html_literal": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "string_literal"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "raw_string_literal"
         }
       ]
     },

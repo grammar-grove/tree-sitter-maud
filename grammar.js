@@ -21,19 +21,17 @@ module.exports = grammar({
     ),
 
     _maud_markup: $ => choice(
-      $.maud_block,
       $._maud_html_literal,
+      $.maud_block,
       $.maud_splice,
       $.maud_element,
       $._maud_control_flow,
       ';',
     ),
 
-    maud_block: $ => seq(
-      '{',
-      repeat($._maud_markup),
-      '}',
-    ),
+    _maud_html_literal: $ => choice($.string_literal, $.raw_string_literal),
+  
+    maud_block: $ => seq('{', repeat($._maud_markup), '}'),
 
     maud_splice: $ => seq('(', alias($._expression, $.rust_expression), ')'),
 
@@ -59,14 +57,18 @@ module.exports = grammar({
 
     maud_tag_name: $ => seq(
       $.identifier,
-      repeat(seq(/[:\-]+/, $._maud_html_fragment)),
+      sepSuffix($._maud_fragment_separator, $._maud_html_fragment),
     ),
     
-    maud_attribute_name: $ => seq(
+    maud_attribute_name: $ => $._maud_html_name,
+
+    _maud_html_name: $ => sepBy1(
+      $._maud_fragment_separator,
       $._maud_html_fragment,
-      repeat(seq(/[:\-]+/, $._maud_html_fragment)),
     ),
 
+    _maud_fragment_separator: _ => /[:\-]+/,
+  
     _maud_html_fragment: $ => choice(
       $.identifier,
       $.string_literal,
@@ -83,7 +85,10 @@ module.exports = grammar({
           seq(
             '=',
             choice(
-              alias($._maud_markup_no_element, $.maud_attribute_value),
+              field('value', alias(
+                $._maud_markup_no_element,
+                $.maud_attribute_value,
+              )),
               field('toggler', $.maud_toggler),
             ),
           ),
@@ -93,7 +98,7 @@ module.exports = grammar({
     ),
     
     _maud_html_name_or_markup: $ => choice(
-      alias($.maud_attribute_name, "HIDDEN"),
+      $._maud_html_name,
       alias($.maud_block_no_element, $.maud_block),
       $.maud_splice,
       $._maud_control_flow_no_element,
@@ -186,9 +191,8 @@ module.exports = grammar({
       field('value', $._maud_markup),
     ),
 
-    _maud_html_literal: $ => choice($.string_literal, $.raw_string_literal),
-  
     // NoElement tokens
+
     _maud_markup_no_element: $ => choice(
       alias($.maud_block_no_element, $.maud_block),
       $._maud_html_literal,
@@ -198,12 +202,9 @@ module.exports = grammar({
     ),
 
     maud_block_no_element: $ => seq(
-      '{',
-      repeat($._maud_markup_no_element),
-      '}',
+      '{', repeat($._maud_markup_no_element), '}',
     ),
 
-    _maud_control_flow_no_element: _ => "NOT IMPLEMENTED", // TODO check if useful
     _maud_control_flow_no_element: $ => choice(
       $.maud_let_expr_no_element,
       $.maud_if_expr_no_element,
@@ -290,3 +291,13 @@ module.exports = grammar({
     ),
   }
 })
+
+// Helper functions
+
+function sepBy1(sep, rule) {
+  return seq(rule, repeat(seq(sep, rule)));
+}
+
+function sepSuffix(sep, rule) {
+  return optional(repeat(seq(sep, rule)));
+}
