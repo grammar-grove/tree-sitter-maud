@@ -4,8 +4,10 @@
   (string_literal)
   (raw_string_literal)
 ] @string
-"@let" @keyword
-"@if" @keyword
-"@for" @keyword
-"@match" @keyword
-"@while" @keyword
+[
+  "@let"
+  "@if"
+  "@for"
+  "@match"
+  "@while"
+] @keyword
