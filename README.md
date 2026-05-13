@@ -73,7 +73,112 @@ More information is available in the [Helix documentation](https://docs.helix-ed
 
 ### Neovim
 
-There are multiple ways to configure tree-sitter in Neovim. Instructions are available in the [Neovim documentation](https://neovim.io/doc/user/treesitter/). You must set up the Rust and Maud grammars, then inject the Maud grammar (see [Usage](#usage)).
+Here is a working configuration for Neovim using the [lazy](https://github.com/folke/lazy.nvim) plugin manager and [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter).
+
+1. Add the following plugin spec to your lazy configuration (only the first part is specific to Maud, the end is a standard highlighting and indenting setup):
+
+```lua
+  {
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
+    config = function()
+      -- Add maud to the parsers list
+      vim.api.nvim_create_autocmd('User', {
+          pattern = 'TSUpdate',
+          callback = function()
+            require('nvim-treesitter.parsers').maud = {
+              install_info = {
+                url = 'https://github.com/jjx-lab/tree-sitter-maud',
+                -- revision = <sha>, -- commit hash for revision to check out; HEAD if missing
+                queries = 'queries',
+              },
+            }
+          end,
+      })
+
+      -- Install languages
+      require('nvim-treesitter').install { 'rust', 'maud' }
+
+      -- Enable syntax highlighting and indentation
+      local langs = { 'c', 'lua', 'rust', 'vim', 'vimdoc' }
+      local group = vim.api.nvim_create_augroup('MyTreesitterSetup', { clear = true })
+      vim.api.nvim_create_autocmd('FileType', {
+        group = group,
+        pattern = langs,
+        callback = function(args)
+          -- Enable highlighting for the buffer
+          vim.treesitter.start(args.buf)
+
+          -- Enable indentation for the buffer
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+    end  
+  }
+```
+
+2. The nvim-treesitter default configuration includes an injection for the `html!` macro that must be replaced. In `~/.local/share/nvim/site/queries/rust/injections.scm`, replace the bloc
+
+```
+(macro_invocation
+  macro: [
+    (scoped_identifier
+      name: (_) @injection.language)
+    (identifier) @injection.language
+  ]
+  (token_tree) @injection.content
+  (#any-of? @injection.language "slint" "html" "json" "xml")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children))
+```
+by
+```
+(macro_invocation
+  macro: [
+    (scoped_identifier
+      name: (_) @injection.language)
+    (identifier) @injection.language
+  ]
+  (token_tree) @injection.content
+  (#any-of? @injection.language "slint" "json" "xml")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children))
+
+((macro_invocation
+   macro:
+     [
+       (scoped_identifier
+         name: (_) @_macro_name)
+       (identifier) @_macro_name
+     ]
+   (token_tree) @injection.content)
+ (#eq? @_macro_name "html")
+ (#set! injection.language "maud")
+ (#set! injection.include-children))
+```
+
+`:checkhealth nvim-sitter` output should then include:
+
+```
+Installed languages     H L F I J ~
+- maud                  ✓ . . . .
+- rust                  ✓ ✓ ✓ ✓ ✓
+```
+and `:checkhealth vim.treesitter` output should include:
+```
+Treesitter parsers ~
+
+- ✅ OK Parser: maud                      ABI: 15, path: /home/USERNAME/.local/share/nvim/site/parser/maud.so
+
+
+Treesitter queries ~
+
+- ✅ OK maud            highlights      /home/USERNAME/.local/share/nvim/site/queries/maud
+- ✅ OK maud            highlights-rust /home/USERNAME/.local/share/nvim/site/queries/maud
+
+```
 
 ## Acknowledgements
 
